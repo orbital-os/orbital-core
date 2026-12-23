@@ -65,7 +65,7 @@ protected:
     {
         dbus::Message call = from.newMethodCall(service->uniqueName(), "/org/orbital/Services/Permissions",
                                                 "org.orbital.Services.Permissions", "Prompt");
-        call.append(token, kind, std::string("dot-system-monitor"), std::string(), options);
+        call.append(token, kind, std::string("orbital-system-monitor"), std::string(), options);
         calls.push_back(from.callAsync(call, [&answer](const dbus::Reply &reply) {
             Answer result;
             result.error = reply.isError();
@@ -111,7 +111,7 @@ protected:
         if (windows) {
             dbus::VariantMap window {{"identifier", dbus::Variant(std::string("7"))},
                                      {"title", dbus::Variant(std::string("Files"))},
-                                     {"app_id", dbus::Variant(std::string("dot-filemanager"))}};
+                                     {"app_id", dbus::Variant(std::string("orbital-filemanager"))}};
             options["windows"] = dbus::Variant(std::vector<dbus::VariantMap> {window});
         }
         return options;

@@ -28,7 +28,7 @@ static std::string selfPath()
 static std::string controlSocketPath()
 {
     const char* runtime = std::getenv("XDG_RUNTIME_DIR");
-    return std::string(runtime && *runtime ? runtime : "/tmp") + "/dot-session-lifecycle-test.control";
+    return std::string(runtime && *runtime ? runtime : "/tmp") + "/orbital-session-lifecycle-test.control";
 }
 
 static bool hasVariable(const char* name)
@@ -159,7 +159,7 @@ TEST(ShellLifecycle, stopAndMissingExecutable)
     EXPECT_FALSE(process.isRunning());
     process.stop();
 
-    EXPECT_FALSE(process.startForSession("/does-not-exist/dot-filemanager", "shell-test-socket", nullptr));
+    EXPECT_FALSE(process.startForSession("/does-not-exist/orbital-filemanager", "shell-test-socket", nullptr));
     EXPECT_FALSE(process.isRunning());
 }
 

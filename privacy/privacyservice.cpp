@@ -125,7 +125,7 @@ void PrivacyService::authorize(dbus::MethodCall &call, std::function<void()> app
                 if (reply.read(result))
                     authorized = std::get<0>(result);
                 else
-                    CF_WARNING(kLog) << "dot-privacy: polkit check failed:" << reply.error().message;
+                    CF_WARNING(kLog) << "orbital-privacy: polkit check failed:" << reply.error().message;
 
                 if (!authorized) {
                     request.replyError("org.freedesktop.DBus.Error.AccessDenied",
@@ -177,7 +177,7 @@ void PrivacyService::setFlag(const char *device, bool off)
 
     const int fd = ::open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0666);
     if (fd < 0) {
-        CF_WARNING(kLog) << "dot-privacy: cannot write" << path << std::strerror(errno);
+        CF_WARNING(kLog) << "orbital-privacy: cannot write" << path << std::strerror(errno);
         return;
     }
     ::close(fd);

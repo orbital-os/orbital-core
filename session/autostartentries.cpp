@@ -37,8 +37,8 @@ static bool isExecutableFile(const std::string& path)
 
 bool isStartedBySession(const std::string& executable)
 {
-    static const char* const programs[] = {"dot-services", "dot-appruntime", "dot-filemanager",
-                                           "dot-compositor", "dot-polkit-agent", "xdg-user-dirs-update"};
+    static const char* const programs[] = {"orbital-services", "orbital-appruntime", "orbital-filemanager",
+                                           "orbital-compositor", "orbital-polkit-agent", "xdg-user-dirs-update"};
     return std::find(std::begin(programs), std::end(programs), executable) != std::end(programs);
 }
 

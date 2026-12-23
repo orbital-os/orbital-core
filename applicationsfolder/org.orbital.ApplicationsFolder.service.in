@@ -1,5 +1,5 @@
 [D-BUS Service]
 Name=org.orbital.ApplicationsFolder
-Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-applications-folder
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/orbital-applications-folder
 User=root
-SystemdService=dot-applications-folder.service
+SystemdService=orbital-applications-folder.service

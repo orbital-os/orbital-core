@@ -1,5 +1,5 @@
-project(dot-appruntime)
-set(TARGET dot-appruntime)
+project(orbital-appruntime)
+set(TARGET orbital-appruntime)
 
 pkg_check_modules(Systemd REQUIRED IMPORTED_TARGET libsystemd)
 
@@ -15,7 +15,7 @@ set(SOURCES
 
 add_executable(${TARGET} ${SOURCES})
 target_link_libraries(${TARGET}
-    dot-core-common
+    orbital-core-common
     Orbital::ToolkitBase
     PkgConfig::Systemd
 )

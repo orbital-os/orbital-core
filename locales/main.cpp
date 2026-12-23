@@ -19,7 +19,7 @@ int main(int argc, char *argv[])
 
     orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
     if (!bus || !service.exportTo(bus) || !bus->requestName("org.orbital.Locales")) {
-        CF_WARNING(log) << "dot-locales: cannot register on the system bus";
+        CF_WARNING(log) << "orbital-locales: cannot register on the system bus";
         return 1;
     }
 

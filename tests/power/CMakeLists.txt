@@ -7,7 +7,7 @@ find_package(DotClients REQUIRED COMPONENTS display)
 find_package(GTest REQUIRED)
 find_package(PkgConfig REQUIRED)
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
-set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../dot-services)
+set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../orbital-services)
 add_subdirectory(${SERVICE_DIR}/idle ${CMAKE_CURRENT_BINARY_DIR}/idle)
 add_subdirectory(${SERVICE_DIR}/../common ${CMAKE_CURRENT_BINARY_DIR}/common)
 add_executable(power_policy_test power_policy_test.cpp
@@ -17,7 +17,7 @@ add_executable(power_policy_test power_policy_test.cpp
     ${SERVICE_DIR}/power/displaypolicy.cpp)
 target_include_directories(power_policy_test PRIVATE ${SERVICE_DIR} ${SERVICE_DIR}/power
     ${CMAKE_CURRENT_SOURCE_DIR}/..)
-target_link_libraries(power_policy_test PRIVATE Orbital::DisplayClient dot-idle-backend dot-core-common
+target_link_libraries(power_policy_test PRIVATE Orbital::DisplayClient orbital-idle-backend orbital-core-common
     Orbital::ToolkitBase GTest::gtest_main)
 enable_testing()
 add_test(NAME power_policy_test COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:power_policy_test>)

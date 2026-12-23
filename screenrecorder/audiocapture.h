@@ -1,5 +1,5 @@
-#ifndef DOT_RECORDER_AUDIOCAPTURE_H
-#define DOT_RECORDER_AUDIOCAPTURE_H
+#ifndef ORBITAL_RECORDER_AUDIOCAPTURE_H
+#define ORBITAL_RECORDER_AUDIOCAPTURE_H
 
 #include <cstdint>
 #include <functional>
@@ -35,4 +35,4 @@ private:
     pw_stream *m_stream = nullptr;
 };
 
-#endif // DOT_RECORDER_AUDIOCAPTURE_H
+#endif // ORBITAL_RECORDER_AUDIOCAPTURE_H

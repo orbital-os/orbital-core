@@ -20,8 +20,8 @@ add_subdirectory(privacy)
 add_subdirectory(session)
 add_subdirectory(screenrecorder)
 add_subdirectory(polkit-agent)
-add_subdirectory(dot-services)
+add_subdirectory(orbital-services)
 
-dot_add_translations(dot-core SOURCES dot-services session
-                          DESKTOP_FILES session/dot-wayland.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-wayland.desktop DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/wayland-sessions/)
+dot_add_translations(orbital-core SOURCES orbital-services session
+                          DESKTOP_FILES session/orbital-wayland.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-wayland.desktop DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/wayland-sessions/)

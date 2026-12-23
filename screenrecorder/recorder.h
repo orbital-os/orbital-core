@@ -1,5 +1,5 @@
-#ifndef DOT_RECORDER_RECORDER_H
-#define DOT_RECORDER_RECORDER_H
+#ifndef ORBITAL_RECORDER_RECORDER_H
+#define ORBITAL_RECORDER_RECORDER_H
 
 #include "capture_session.h"
 #include "task_thread.h"
@@ -85,4 +85,4 @@ private:
     bool m_done = false;
 };
 
-#endif // DOT_RECORDER_RECORDER_H
+#endif // ORBITAL_RECORDER_RECORDER_H

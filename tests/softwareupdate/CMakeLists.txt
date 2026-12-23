@@ -8,13 +8,13 @@ find_package(GTest REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(Systemd REQUIRED IMPORTED_TARGET libsystemd)
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
-set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../dot-services)
+set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../orbital-services)
 add_executable(softwareupdate_test softwareupdate_test.cpp
     ${SERVICE_DIR}/softwareupdate/softwareupdate.cpp
     ${SERVICE_DIR}/notification.cpp
     ${SERVICE_DIR}/log.cpp)
 target_include_directories(softwareupdate_test PRIVATE ${SERVICE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/..)
-target_compile_definitions(softwareupdate_test PRIVATE FAKE_DOT_UPDATE="${CMAKE_CURRENT_SOURCE_DIR}/fake-dot-update")
+target_compile_definitions(softwareupdate_test PRIVATE FAKE_DOT_UPDATE="${CMAKE_CURRENT_SOURCE_DIR}/fake-orbital-update")
 target_link_libraries(softwareupdate_test PRIVATE Orbital::ToolkitBase Orbital::UpdateClient GTest::gtest_main
     PkgConfig::Systemd)
 enable_testing()

@@ -1,4 +1,4 @@
-# dot-screenrecorder: the shell's screen recordings, captured through the
+# orbital-screenrecorder: the shell's screen recordings, captured through the
 # compositor and encoded here, so neither the shell nor the compositor ever
 # encodes. It captures only on the Wayland connection the shell starts it with
 # (WAYLAND_SOCKET), not by its path. Frames come as DMA-BUFs and stay on the
@@ -13,7 +13,7 @@ pkg_check_modules(PipeWire REQUIRED IMPORTED_TARGET libpipewire-0.3)
 pkg_get_variable(WAYLAND_PROTOCOLS_DATADIR wayland-protocols pkgdatadir)
 find_program(WAYLAND_SCANNER_EXECUTABLE NAMES wayland-scanner REQUIRED)
 
-add_executable(dot-screenrecorder
+add_executable(orbital-screenrecorder
     main.cpp
     audiocapture.cpp
     capture_client.cpp
@@ -41,11 +41,11 @@ foreach(protocol
     add_custom_command(OUTPUT ${code}
         COMMAND ${WAYLAND_SCANNER_EXECUTABLE} private-code ${xml} ${code}
         DEPENDS ${xml} VERBATIM)
-    target_sources(dot-screenrecorder PRIVATE ${header} ${code})
+    target_sources(orbital-screenrecorder PRIVATE ${header} ${code})
 endforeach()
 
-target_include_directories(dot-screenrecorder PRIVATE ${protocol_dir})
-target_link_libraries(dot-screenrecorder PRIVATE
+target_include_directories(orbital-screenrecorder PRIVATE ${protocol_dir})
+target_link_libraries(orbital-screenrecorder PRIVATE
     Orbital::ToolkitBase
     PkgConfig::WaylandClient
     PkgConfig::Gbm
@@ -55,7 +55,7 @@ target_link_libraries(dot-screenrecorder PRIVATE
     PkgConfig::PipeWire
 )
 
-install(TARGETS dot-screenrecorder
+install(TARGETS orbital-screenrecorder
     DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}
     COMPONENT Runtime
 )

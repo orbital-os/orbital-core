@@ -34,21 +34,21 @@ TEST(Autostart, overrides)
     entry(user, "duplicate", "Exec=new\n");
     entry(system, "filtered", "Exec=wrong-fallback\n");
     entry(user, "filtered", "Exec=other\nOnlyShowIn=KDE;\n");
-    EXPECT_EQ(autostartEntries({user, system, system}, {"Dot"}), Entries {"new"});
+    EXPECT_EQ(autostartEntries({user, system, system}, {"Orbital"}), Entries {"new"});
 }
 
 TEST(Autostart, filtering)
 {
     TemporaryDirectory root(sessiontest::temporaryParent());
     entry(root.path(), "allowed", "Exec=allowed\nOnlyShowIn=KDE;Dot;\n");
-    entry(root.path(), "excluded", "Exec=excluded\nNotShowIn=Dot;\n");
+    entry(root.path(), "excluded", "Exec=excluded\nNotShowIn=Orbital;\n");
     entry(root.path(), "other", "Exec=other\nOnlyShowIn=KDE;\n");
     entry(root.path(), "hidden", "Exec=hidden\nHidden=true\n");
     entry(root.path(), "menu-hidden", "Exec=menu-hidden\nNoDisplay=true\n");
     entry(root.path(), "visible", "Exec=visible\nHidden=false\n");
     entry(root.path(), "disabled", "Exec=disabled\nX-GNOME-Autostart-enabled=false\n");
     entry(root.path(), "enabled", "Exec=enabled\nX-GNOME-Autostart-enabled=true\n");
-    EXPECT_EQ(autostartEntries({root.path()}, {"Dot"}),
+    EXPECT_EQ(autostartEntries({root.path()}, {"Orbital"}),
               (Entries {"allowed", "enabled", "menu-hidden", "visible"}));
     EXPECT_TRUE(contains(autostartEntries({root.path()}, {"Other", "KDE"}), "other"));
 }
@@ -60,18 +60,18 @@ TEST(Autostart, tryExec)
     ASSERT_TRUE(sessiontest::writeFile(program, ""));
     ASSERT_EQ(::chmod(program.c_str(), 0600), 0);
     entry(root.path(), "absolute", "Exec=absolute\nTryExec=" + program + "\n");
-    entry(root.path(), "missing", "Exec=missing\nTryExec=dot-nonexistent-test-program\n");
+    entry(root.path(), "missing", "Exec=missing\nTryExec=orbital-nonexistent-test-program\n");
     entry(root.path(), "relative", "Exec=relative\nTryExec=./executable\n");
-    EXPECT_TRUE(autostartEntries({root.path()}, {"Dot"}).empty());
+    EXPECT_TRUE(autostartEntries({root.path()}, {"Orbital"}).empty());
     ASSERT_EQ(::chmod(program.c_str(), 0700), 0);
-    EXPECT_EQ(autostartEntries({root.path()}, {"Dot"}), Entries {"absolute"});
+    EXPECT_EQ(autostartEntries({root.path()}, {"Orbital"}), Entries {"absolute"});
     entry(root.path(), "path", "Exec=path\nTryExec=sh\n");
-    EXPECT_TRUE(contains(autostartEntries({root.path()}, {"Dot"}), "path"));
+    EXPECT_TRUE(contains(autostartEntries({root.path()}, {"Orbital"}), "path"));
 }
 
 TEST(Autostart, sessionPrograms)
 {
-    EXPECT_TRUE(isStartedBySession("dot-polkit-agent"));
-    EXPECT_TRUE(isStartedBySession("dot-services"));
-    EXPECT_FALSE(isStartedBySession("dot-calendar-reminders"));
+    EXPECT_TRUE(isStartedBySession("orbital-polkit-agent"));
+    EXPECT_TRUE(isStartedBySession("orbital-services"));
+    EXPECT_FALSE(isStartedBySession("orbital-calendar-reminders"));
 }

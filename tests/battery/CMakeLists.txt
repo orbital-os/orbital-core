@@ -7,7 +7,7 @@ find_package(GTest REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(Systemd REQUIRED IMPORTED_TARGET libsystemd)
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
-set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../dot-services)
+set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../orbital-services)
 add_executable(battery_warning_test battery_warning_test.cpp
     ${SERVICE_DIR}/battery/battery.cpp
     ${SERVICE_DIR}/battery/batterywarning.cpp

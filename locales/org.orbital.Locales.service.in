@@ -1,5 +1,5 @@
 [D-BUS Service]
 Name=org.orbital.Locales
-Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-locales
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/orbital-locales
 User=root
-SystemdService=dot-locales.service
+SystemdService=orbital-locales.service

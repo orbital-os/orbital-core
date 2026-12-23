@@ -33,7 +33,7 @@ static bool writeAttribute(const std::string &path, const std::string &value)
     if (fd >= 0)
         ::close(fd);
     if (!written) {
-        CF_WARNING(kLog) << "dot-privacy: cannot write" << path << std::strerror(error);
+        CF_WARNING(kLog) << "orbital-privacy: cannot write" << path << std::strerror(error);
         return false;
     }
 

@@ -53,7 +53,7 @@ protected:
     }
 
     orbital::base::EventLoop m_loop;
-    file::TemporaryDirectory m_root {fs::temp_directory_path().string(), "dot-test-"};
+    file::TemporaryDirectory m_root {fs::temp_directory_path().string(), "orbital-test-"};
     std::string m_folder;
     std::unique_ptr<ApplicationsFolderService> m_service;
 };

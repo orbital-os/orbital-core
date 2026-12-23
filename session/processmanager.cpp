@@ -38,7 +38,7 @@ using namespace std::chrono_literals;
 using orbital::i18n::format;
 using orbital::i18n::tr;
 
-static constexpr char kCompositor[] = "/usr/bin/dot-compositor";
+static constexpr char kCompositor[] = "/usr/bin/orbital-compositor";
 
 struct Publisher
 {
@@ -94,7 +94,7 @@ ProcessManager::ProcessManager()
     : m_compositorProcess(std::make_unique<CompositorProcess>())
     , m_shellConnection(std::make_unique<ShellConnection>())
     , m_shellProcess(std::make_unique<ShellProcess>())
-    , m_shellRestart(std::make_unique<RestartPolicy>("dot-filemanager", [this] { startShell(); }))
+    , m_shellRestart(std::make_unique<RestartPolicy>("orbital-filemanager", [this] { startShell(); }))
 {
     m_shellProcess->onFinished = [this](int code, bool crashed) {
         onShellFinished(code, crashed);
@@ -108,7 +108,7 @@ ProcessManager::ProcessManager()
         m_servicesWatch = {};
         if (m_loggingOut)
             return;
-        CF_WARNING(sessionLog()) << "dot-services did not take its bus name; starting the desktop without it";
+        CF_WARNING(sessionLog()) << "orbital-services did not take its bus name; starting the desktop without it";
         startDesktopProcess();
     };
     m_exitTimer.setSingleShot(true);
@@ -126,7 +126,7 @@ void ProcessManager::start()
         return;
     m_started = true;
 
-    m_waylandSocket = environmentValue("WAYLAND_DISPLAY", "dot-0");
+    m_waylandSocket = environmentValue("WAYLAND_DISPLAY", "orbital-0");
     const std::string runtimeDir = environmentValue("XDG_RUNTIME_DIR", "/tmp");
     m_controlSocket = runtimeDir + '/' + m_waylandSocket + "-shell.control";
 
@@ -233,7 +233,7 @@ void ProcessManager::startShell()
         return;
 
     m_shellRestart->started();
-    m_shellProcess->startForSession("dot-filemanager", m_waylandSocket,
+    m_shellProcess->startForSession("orbital-filemanager", m_waylandSocket,
                                     m_shellConnection->isConnected() ? m_shellConnection.get() : nullptr);
 }
 
@@ -345,7 +345,7 @@ void ProcessManager::leave()
     m_loggingOut = true;
     stopRestarts();
 
-    // Under dot-dm the login screen comes up on its own VT first, and the
+    // Under orbital-dm the login screen comes up on its own VT first, and the
     // reply comes once it is on screen: this session then ends where nobody sees
     // it. Another display manager does not answer, and the session ends as before.
     bool switched = false;
@@ -460,7 +460,7 @@ void ProcessManager::startDesktopProcess()
     startShell();
     // Without it every administrator prompt fails, so it is restarted as the
     // core processes are.
-    startCoreProcess("dot-polkit-agent");
+    startCoreProcess("orbital-polkit-agent");
 
     // Auto start
     m_autostartTimer.start(100ms);
@@ -470,8 +470,8 @@ void ProcessManager::startDaemonProcess()
 {
     // The application runtime owns every application start, so it has to be up
     // before anything that may want to launch one.
-    startCoreProcess("dot-appruntime");
-    startCoreProcess("dot-services");
+    startCoreProcess("orbital-appruntime");
+    startCoreProcess("orbital-services");
 }
 
 void ProcessManager::startCoreProcess(const std::string &program, const std::vector<std::string> &arguments)
@@ -522,7 +522,7 @@ void ProcessManager::loadAutoStartProcess()
         if (std::filesystem::is_directory(path, error) && std::find(dirs.begin(), dirs.end(), path) == dirs.end())
             dirs.push_back(path);
     }
-    const auto desktops = strings::split(environmentValue("XDG_CURRENT_DESKTOP", "Dot"), ':',
+    const auto desktops = strings::split(environmentValue("XDG_CURRENT_DESKTOP", "Orbital"), ':',
                                       strings::SplitBehavior::SkipEmptyParts);
     const auto execList = autostartEntries(dirs, desktops);
 

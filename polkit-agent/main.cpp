@@ -9,7 +9,7 @@
 int main(int argc, char *argv[])
 {
     orbital::ui::Application app(argc, argv);
-    app.setApplicationId("dot-polkit-agent");
+    app.setApplicationId("orbital-polkit-agent");
 
     PolKitAgentListener listener(orbital::base::dbus::Connection::system());
 

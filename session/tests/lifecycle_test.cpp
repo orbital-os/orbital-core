@@ -90,7 +90,7 @@ TEST(SessionLifecycle, missingExecutable)
     CompositorProcess process;
     Counts counts;
     track(process, counts);
-    process.start("/does-not-exist/dot-compositor", "test-socket", "test-control");
+    process.start("/does-not-exist/orbital-compositor", "test-socket", "test-control");
     EXPECT_EQ(counts.failed, 1);
 }
 

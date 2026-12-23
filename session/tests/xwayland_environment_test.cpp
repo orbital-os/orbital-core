@@ -101,14 +101,14 @@ TEST(XwaylandEnvironment, malformedAndTimeout)
 
 static std::string testCompositor()
 {
-    return variable("DOT_TEST_COMPOSITOR");
+    return variable("ORBITAL_TEST_COMPOSITOR");
 }
 
 TEST(XwaylandEnvironment, realCompositor)
 {
     const std::string binary = testCompositor();
     if (binary.empty())
-        GTEST_SKIP() << "Set DOT_TEST_COMPOSITOR for real Xwayland integration";
+        GTEST_SKIP() << "Set ORBITAL_TEST_COMPOSITOR for real Xwayland integration";
     EventLoop loop;
     TemporaryDirectory runtime(sessiontest::temporaryParent());
     XwaylandEnvironment environment;
@@ -140,7 +140,7 @@ TEST(XwaylandEnvironment, disabledXwaylandKeepsNativeCompositor)
 {
     const std::string binary = testCompositor();
     if (binary.empty())
-        GTEST_SKIP() << "Set DOT_TEST_COMPOSITOR for real integration";
+        GTEST_SKIP() << "Set ORBITAL_TEST_COMPOSITOR for real integration";
     EventLoop loop;
     TemporaryDirectory runtime(sessiontest::temporaryParent());
     XwaylandEnvironment environment;

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-core\n"
+"Project-Id-Version: orbital-core\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-22 18:34+0800\n"
 "PO-Revision-Date: 2026-10-20 09:33+0800\n"
@@ -12,255 +12,255 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 msgid "Calculating…"
 msgstr "Obliczanie…"
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "{time} until fully charged"
 msgstr "{time} do pełnego naładowania"
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "{time} remaining"
 msgstr "Pozostało {time}"
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 msgid "Fully charged."
 msgstr "W pełni naładowana."
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "Charging paused at {percent}%"
 msgstr "Ładowanie wstrzymane przy {percent}%"
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 msgid "Not charging"
 msgstr "Nie ładuje się"
 
 #. TRANSLATORS: days in a short battery time such as "1d 2h 5m".
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "{n}d"
 msgstr "{n} d"
 
 #. TRANSLATORS: hours in a short battery time such as "2h 5m".
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "{n}h"
 msgstr "{n} godz."
 
 #. TRANSLATORS: minutes in a short battery time such as "2h 5m".
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "{n}m"
 msgstr "{n} min"
 
 #. TRANSLATORS: when the battery was last fully charged, under a minute ago.
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 msgid "now"
 msgstr "teraz"
 
-#: dot-services/battery/battery.cpp
+#: orbital-services/battery/battery.cpp
 #, python-brace-format
 msgid "{time} ago"
 msgstr "{time} temu"
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Low Battery"
 msgstr "Niski poziom baterii"
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Battery Critically Low"
 msgstr "Krytycznie niski poziom baterii"
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Battery Empty"
 msgstr "Bateria rozładowana"
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 #, python-brace-format
 msgid "{percent}% of battery remaining ({time})."
 msgstr "Pozostało {percent}% baterii ({time})."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 #, python-brace-format
 msgid "{percent}% of battery remaining."
 msgstr "Pozostało {percent}% baterii."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Save your work and connect to power. The computer will shut down when the battery is nearly empty."
 msgstr "Zapisz swoją pracę i podłącz zasilanie. Komputer wyłączy się, gdy bateria będzie prawie rozładowana."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Connect to power. The computer will hibernate when the battery is nearly empty."
 msgstr "Podłącz zasilanie. Komputer przejdzie w stan hibernacji, gdy bateria będzie prawie rozładowana."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Save your work and connect to power. The computer will go to sleep when the battery is nearly empty."
 msgstr "Zapisz swoją pracę i podłącz zasilanie. Komputer przejdzie w stan uśpienia, gdy bateria będzie prawie rozładowana."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Connect to power soon."
 msgstr "Wkrótce podłącz zasilanie."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "The computer is about to shut down. Connect to power to keep it running."
 msgstr "Komputer zaraz się wyłączy. Podłącz zasilanie, aby nadal działał."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "The computer is about to hibernate. Connect to power to keep it running."
 msgstr "Komputer zaraz przejdzie w stan hibernacji. Podłącz zasilanie, aby nadal działał."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "The computer is about to go to sleep. Connect to power to keep it running."
 msgstr "Komputer zaraz przejdzie w stan uśpienia. Podłącz zasilanie, aby nadal działał."
 
-#: dot-services/battery/batterywarning.cpp
+#: orbital-services/battery/batterywarning.cpp
 msgid "Connect to power now."
 msgstr "Natychmiast podłącz zasilanie."
 
-#: dot-services/bundlerunner/installdialog.cpp
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: dot-services/bundlerunner/installdialog.cpp
-#: dot-services/crash/crashdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
+#: orbital-services/crash/crashdialog.cpp
 msgid "OK"
 msgstr "OK"
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 #, python-brace-format
 msgid "To open “{name}”, Reef has to be downloaded and installed."
 msgstr "Aby otworzyć „{name}”, trzeba pobrać i zainstalować Reef."
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Installing…"
 msgstr "Instalowanie…"
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Downloading…"
 msgstr "Pobieranie…"
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Looking for Reef…"
 msgstr "Wyszukiwanie Reef…"
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Reef is not available for this computer."
 msgstr "Reef jest niedostępny dla tego komputera."
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Reef could not be installed."
 msgstr "Nie udało się zainstalować Reef."
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Stop"
 msgstr "Zatrzymaj"
 
-#: dot-services/bundlerunner/installdialog.cpp
+#: orbital-services/bundlerunner/installdialog.cpp
 msgid "Install Reef"
 msgstr "Instalacja Reef"
 
-#: dot-services/crash/crashdialog.cpp
+#: orbital-services/crash/crashdialog.cpp
 #, python-brace-format
 msgid "“{name}” quit unexpectedly"
 msgstr "Aplikacja „{name}” nieoczekiwanie zakończyła działanie"
 
-#: dot-services/crash/crashdialog.cpp
+#: orbital-services/crash/crashdialog.cpp
 msgid "Close"
 msgstr "Zamknij"
 
-#: dot-services/crash/crashdialog.cpp
+#: orbital-services/crash/crashdialog.cpp
 msgid "Reopen"
 msgstr "Otwórz ponownie"
 
-#: dot-services/crash/crashdialog.cpp
+#: orbital-services/crash/crashdialog.cpp
 #, python-brace-format
 msgid "Reason: {reason}"
 msgstr "Przyczyna: {reason}"
 
-#: dot-services/crash/crashdialog.cpp
+#: orbital-services/crash/crashdialog.cpp
 msgid "It is restarted automatically."
 msgstr "Zostanie automatycznie uruchomiona ponownie."
 
-#: dot-services/crash/crashmanager.cpp
+#: orbital-services/crash/crashmanager.cpp
 msgid "Application Runtime"
 msgstr "Środowisko uruchomieniowe aplikacji"
 
-#: dot-services/locale/language.cpp
+#: orbital-services/locale/language.cpp
 msgid "Some applications may need to be restarted for the change to take effect."
 msgstr "Niektóre aplikacje mogą wymagać ponownego uruchomienia, aby zmiana zaczęła obowiązywać."
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 #, python-brace-format
 msgid "Share your screen with “{name}”"
 msgstr "Udostępnij ekran aplikacji „{name}”"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Choose a display or a window. What is shown on it will be visible to the application until it stops sharing."
 msgstr "Wybierz ekran lub okno. To, co jest na nim widoczne, będzie widoczne dla aplikacji, dopóki nie przestanie udostępniać."
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Choose a window. Its contents will be visible to the application until it stops sharing."
 msgstr "Wybierz okno. Jego zawartość będzie widoczna dla aplikacji, dopóki nie przestanie udostępniać."
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Choose a display. Everything shown on it, including other windows, will be visible to the application until it stops sharing."
 msgstr "Wybierz ekran. Wszystko, co jest na nim widoczne, łącznie z innymi oknami, będzie widoczne dla aplikacji, dopóki nie przestanie udostępniać."
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Share"
 msgstr "Udostępnij"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Windows"
 msgstr "Okna"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Displays"
 msgstr "Ekrany"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Always allow this app"
 msgstr "Zawsze zezwalaj tej aplikacji"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Let “An app” control this computer?"
 msgstr "Zezwolić aplikacji na sterowanie tym komputerem?"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 #, python-brace-format
 msgid "Let “{name}” control this computer?"
 msgstr "Zezwolić aplikacji „{name}” na sterowanie tym komputerem?"
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "It will see your screen and use the pointer and keyboard until you stop it with the Stop button in the menu bar. Using the pointer or keyboard yourself pauses it, and it cannot answer system dialogs like this one."
 msgstr "Aplikacja będzie widzieć Twój ekran i używać wskaźnika oraz klawiatury, dopóki jej nie zatrzymasz przyciskiem Zatrzymaj na pasku menu. Gdy sam użyjesz wskaźnika lub klawiatury, aplikacja wstrzyma działanie. Nie może odpowiadać na okna systemowe takie jak to."
 
-#: dot-services/permissions/permissionprompt.cpp
+#: orbital-services/permissions/permissionprompt.cpp
 msgid "Allow"
 msgstr "Zezwól"
 
-#: dot-services/softwareupdate/softwareupdate.cpp
+#: orbital-services/softwareupdate/softwareupdate.cpp
 msgid "Updates Installed"
 msgstr "Zainstalowano aktualizacje"
 
-#: dot-services/softwareupdate/softwareupdate.cpp
+#: orbital-services/softwareupdate/softwareupdate.cpp
 msgid "Restart the computer to finish installing them."
 msgstr "Uruchom ponownie komputer, aby dokończyć ich instalację."
 
-#: dot-services/softwareupdate/softwareupdate.cpp
+#: orbital-services/softwareupdate/softwareupdate.cpp
 msgid "Software Updates Available"
 msgstr "Dostępne są aktualizacje oprogramowania"
 
-#: dot-services/softwareupdate/softwareupdate.cpp
+#: orbital-services/softwareupdate/softwareupdate.cpp
 #, python-brace-format
 msgid "{n} update is available for this computer."
 msgid_plural "{n} updates are available for this computer."
@@ -303,10 +303,10 @@ msgstr "Aplikacja {name} nie zakończyła działania."
 msgid "System"
 msgstr "System"
 
-#: session/dot-wayland.desktop
+#: session/orbital-wayland.desktop
 msgid "Dot (Wayland)"
 msgstr "Dot (Wayland)"
 
-#: session/dot-wayland.desktop
+#: session/orbital-wayland.desktop
 msgid "Dot desktop session"
 msgstr "Sesja pulpitu Dot"

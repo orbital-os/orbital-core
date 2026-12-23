@@ -1,5 +1,5 @@
-#ifndef DOT_RECORDER_ENCODER_H
-#define DOT_RECORDER_ENCODER_H
+#ifndef ORBITAL_RECORDER_ENCODER_H
+#define ORBITAL_RECORDER_ENCODER_H
 
 #include "image.h"
 
@@ -130,4 +130,4 @@ private:
     std::deque<std::pair<std::vector<float>, int64_t>> m_earlyAudio;
 };
 
-#endif // DOT_RECORDER_ENCODER_H
+#endif // ORBITAL_RECORDER_ENCODER_H

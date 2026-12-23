@@ -6,7 +6,7 @@ find_package(OrbitalToolkit REQUIRED)
 find_package(DotClients REQUIRED COMPONENTS display)
 find_package(GTest REQUIRED)
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
-set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../dot-services)
+set(SERVICE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../orbital-services)
 add_executable(night_light_test night_light_test.cpp
     ${SERVICE_DIR}/nightlight/nightlight.cpp
     ${SERVICE_DIR}/schedule/scheduledfeature.cpp

@@ -4,7 +4,7 @@ The Dot session, system services and their helpers.
 
 ## Dependencies
 
-dot-toolkit, the display client of dot-framework, libsystemd, ICU,
+orbital-toolkit, the display client of orbital-framework, libsystemd, ICU,
 Fontconfig, Wayland development libraries and wayland-protocols (>= 1.39).
 The screen recorder also needs FFmpeg, libva, libdrm, GBM and PipeWire; the
 tests need GoogleTest.
@@ -24,7 +24,7 @@ make
 sudo make install
 ```
 
-Install `dot-compositor` and `dot-filemanager` as well, then select
+Install `orbital-compositor` and `orbital-filemanager` as well, then select
 `Dot (Wayland)` in the display manager.
 
 ## License

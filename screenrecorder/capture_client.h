@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-#ifndef DOT_RECORDER_CAPTURE_CLIENT_H
-#define DOT_RECORDER_CAPTURE_CLIENT_H
+#ifndef ORBITAL_RECORDER_CAPTURE_CLIENT_H
+#define ORBITAL_RECORDER_CAPTURE_CLIENT_H
 
 #include "base/geometry.h"
 
@@ -91,4 +91,4 @@ private:
     std::vector<std::unique_ptr<Toplevel>> m_toplevels;
 };
 
-#endif // DOT_RECORDER_CAPTURE_CLIENT_H
+#endif // ORBITAL_RECORDER_CAPTURE_CLIENT_H

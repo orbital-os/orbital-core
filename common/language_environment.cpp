@@ -73,7 +73,7 @@ static std::string utf8Locale(std::string name)
 }
 
 // A locale generated while this process runs is not in the archive it mapped,
-// and the C library remembers a failed lookup; dot-locales generates
+// and the C library remembers a failed lookup; orbital-locales generates
 // directories, which name it either way.
 bool isAvailable(const std::string& name)
 {
@@ -164,7 +164,7 @@ std::string region()
     return strings::toAsciiUpper(settings.stringValue("Region/region"));
 }
 
-// The UTF-8 locales /usr/share/i18n/SUPPORTED lists, which dot-locales
+// The UTF-8 locales /usr/share/i18n/SUPPORTED lists, which orbital-locales
 // can generate.
 static const std::vector<std::string>& supportedLocales()
 {

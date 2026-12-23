@@ -27,8 +27,8 @@ namespace dbus = orbital::base::dbus;
 static const orbital::base::LogCategory kLog("dot.applicationsfolder");
 
 static constexpr char kAction[] = "org.orbital.applications-folder.change";
-static constexpr char kStagingPrefix[] = ".dot-staging-";
-static constexpr char kPublishingPrefix[] = ".dot-publishing-";
+static constexpr char kStagingPrefix[] = ".orbital-staging-";
+static constexpr char kPublishingPrefix[] = ".orbital-publishing-";
 static constexpr char kFailed[] = "org.orbital.ApplicationsFolder.Error.Failed";
 
 // polkit's Subject: a kind and its details.
@@ -274,7 +274,7 @@ void ApplicationsFolderService::withCaller(dbus::MethodCall &call, bool ask,
                 m_idleTimer.start();
                 std::tuple<bool, bool, std::map<std::string, std::string>> result;
                 if (!reply.read(result)) {
-                    CF_WARNING(kLog) << "dot-applications-folder: polkit check failed:" << reply.error().message;
+                    CF_WARNING(kLog) << "orbital-applications-folder: polkit check failed:" << reply.error().message;
                     std::get<0>(result) = false;
                 }
                 if (!std::get<0>(result)) {
@@ -402,7 +402,7 @@ std::string ApplicationsFolderService::release(uint32_t user, const std::string 
     // The user's now, to move or delete as they like.
     const struct passwd *account = ::getpwuid(user);
     if (!ownTree(target.value, name, user, account ? account->pw_gid : gid_t(-1), false))
-        CF_WARNING(kLog) << "dot-applications-folder: not all of" << name << "changed hands";
+        CF_WARNING(kLog) << "orbital-applications-folder: not all of" << name << "changed hands";
     return staging;
 }
 

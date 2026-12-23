@@ -8,7 +8,7 @@
 #include "base/logging.h"
 
 // The udev rules test the files in here; systemd's StateDirectory creates it.
-static constexpr char kStateDirectory[] = "/var/lib/dot-privacy";
+static constexpr char kStateDirectory[] = "/var/lib/orbital-privacy";
 
 int main(int argc, char *argv[])
 {
@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
 
     orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
     if (!bus || !service.exportTo(bus) || !bus->requestName("org.orbital.Privacy")) {
-        CF_WARNING(log) << "dot-privacy: cannot register on the system bus";
+        CF_WARNING(log) << "orbital-privacy: cannot register on the system bus";
         return 1;
     }
 

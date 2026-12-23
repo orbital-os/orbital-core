@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Orbital (Wayland)
+Comment=Orbital desktop session
+Exec=/usr/bin/orbital-wayland-session
+TryExec=/usr/bin/orbital-compositor
+Type=Application
+DesktopNames=Orbital;
+X-GDM-SessionRegisters=true

@@ -373,7 +373,7 @@ bool CaptureSession::allocate(int count)
 bool CaptureSession::allocateShm(Buffer *buffer)
 {
     buffer->length = size_t(m_size.width()) * size_t(m_size.height()) * 4;
-    const int fd = memfd_create("dot-capture", MFD_CLOEXEC);
+    const int fd = memfd_create("orbital-capture", MFD_CLOEXEC);
     if (fd < 0)
         return false;
     if (ftruncate(fd, off_t(buffer->length)) != 0) {

@@ -1,5 +1,5 @@
 [D-BUS Service]
 Name=org.orbital.Privacy
-Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-privacy
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/orbital-privacy
 User=root
-SystemdService=dot-privacy.service
+SystemdService=orbital-privacy.service

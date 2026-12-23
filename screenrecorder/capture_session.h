@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-#ifndef DOT_RECORDER_CAPTURE_SESSION_H
-#define DOT_RECORDER_CAPTURE_SESSION_H
+#ifndef ORBITAL_RECORDER_CAPTURE_SESSION_H
+#define ORBITAL_RECORDER_CAPTURE_SESSION_H
 
 #include "image.h"
 
@@ -128,4 +128,4 @@ private:
     int64_t m_framePresentedNs = 0;
 };
 
-#endif // DOT_RECORDER_CAPTURE_SESSION_H
+#endif // ORBITAL_RECORDER_CAPTURE_SESSION_H

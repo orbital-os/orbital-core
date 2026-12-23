@@ -41,12 +41,12 @@ static std::string journalLines(EventLoop &loop, const std::string &identifier)
 TEST(JournalStream, childWritesUnderItsProgramName)
 {
     EventLoop loop;
-    const int stream = sd_journal_stream_fd("dot-session-test", LOG_INFO, 1);
+    const int stream = sd_journal_stream_fd("orbital-session-test", LOG_INFO, 1);
     if (stream < 0)
         GTEST_SKIP() << "no journal";
 
     TemporaryDirectory root(sessiontest::temporaryParent());
-    const std::string name = "dot-journal-stream-test-" + std::to_string(::getpid());
+    const std::string name = "orbital-journal-stream-test-" + std::to_string(::getpid());
     const std::string program = root.path() + '/' + name;
     std::filesystem::create_symlink("/bin/sh", program);
 

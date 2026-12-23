@@ -35,7 +35,7 @@ struct Notice {
 };
 
 // The notification server and the session, on a connection of their own, so
-// every call crosses the bus. dot-update is a fake program (fake-dot-update)
+// every call crosses the bus. orbital-update is a fake program (fake-orbital-update)
 // that logs its arguments.
 class Fakes
 {
@@ -92,7 +92,7 @@ protected:
         m_directory = directory;
         settings = std::make_unique<Settings>(m_directory + "/services.conf");
         m_log = m_directory + "/calls.log";
-        setenv("DOT_UPDATE", FAKE_DOT_UPDATE, 1);
+        setenv("ORBITAL_UPDATE", FAKE_DOT_UPDATE, 1);
         setenv("FAKE_LOG", m_log.c_str(), 1);
         for (const char *name : {"FAKE_RUN", "FAKE_LIST_RC", "FAKE_RUN_RC", "FAKE_WAIT"})
             unsetenv(name);
@@ -106,11 +106,11 @@ protected:
         service.reset();
         settings.reset();
         std::filesystem::remove_all(m_directory);
-        unsetenv("DOT_UPDATE");
+        unsetenv("ORBITAL_UPDATE");
         unsetenv("FAKE_LOG");
     }
 
-    // What the service asked dot-update to do, in order.
+    // What the service asked orbital-update to do, in order.
     std::vector<std::string> calls() const
     {
         std::vector<std::string> lines;
@@ -353,7 +353,7 @@ TEST_F(SoftwareUpdateTest, ACheckFromSettingsDoesNotNotify)
 
 TEST_F(SoftwareUpdateTest, AToolThatCannotStartIsAnErrorNotACrash)
 {
-    setenv("DOT_UPDATE", "/nonexistent/dot-update", 1);
+    setenv("ORBITAL_UPDATE", "/nonexistent/orbital-update", 1);
     start();
     // It fails while the service is being made, before anything can listen
     // to it: Settings asks for the state when it opens.

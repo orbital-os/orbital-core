@@ -1,9 +1,0 @@
-[Unit]
-Description=Dot camera and microphone switches
-
-[Service]
-Type=dbus
-BusName=org.orbital.Privacy
-ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-privacy
-StateDirectory=dot-privacy
-Restart=on-failure

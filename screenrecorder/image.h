@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-#ifndef DOT_RECORDER_IMAGE_H
-#define DOT_RECORDER_IMAGE_H
+#ifndef ORBITAL_RECORDER_IMAGE_H
+#define ORBITAL_RECORDER_IMAGE_H
 
 #include "base/geometry.h"
 
@@ -46,4 +46,4 @@ struct DmaBuf
 //! @p image, which is in wl_output @p transform, the way it is shown.
 Image upright(const Image &image, uint32_t transform);
 
-#endif // DOT_RECORDER_IMAGE_H
+#endif // ORBITAL_RECORDER_IMAGE_H

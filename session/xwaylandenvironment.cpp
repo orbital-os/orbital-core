@@ -21,7 +21,7 @@ static bool isLocalDisplay(const std::string& display)
 }
 
 XwaylandEnvironment::XwaylandEnvironment()
-    : m_directory(orbital::base::paths::runtimeDirectory(), "dot-session-x11-")
+    : m_directory(orbital::base::paths::runtimeDirectory(), "orbital-session-x11-")
 {
     m_timeout.setSingleShot(true);
     m_timeout.onTimeout = [this] {

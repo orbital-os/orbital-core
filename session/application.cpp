@@ -111,7 +111,7 @@ Application::Application(int argc, char **argv, base::EventLoop &loop)
     importSystemdEnvironment();
     // The language the session runs in is known only now.
     base::Locale::setProcessLocale();
-    orbital::i18n::setDomain("dot-core");
+    orbital::i18n::setDomain("orbital-core");
 
     m_startTimer.setSingleShot(true);
     m_startTimer.onTimeout = [this] {
@@ -173,7 +173,7 @@ void Application::exportSession()
 
 void Application::endSessionOnTerminationSignals()
 {
-    // dot-dm and systemd end a session with SIGTERM; dying of it would leave
+    // orbital-dm and systemd end a session with SIGTERM; dying of it would leave
     // the compositor and services holding the Wayland socket against the next login.
     // A handler, unlike signalfd's blocked mask, is not inherited by child processes.
     if (::socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0, s_terminationSocket)
@@ -213,17 +213,17 @@ void Application::initEnvironments()
         setenv("XDG_CONFIG_DIRS", "/etc/xdg", 1);
 
     // Environment
-    setenv("DESKTOP_SESSION", "Dot", 1);
-    setenv("XDG_CURRENT_DESKTOP", "Dot", 1);
-    setenv("XDG_SESSION_DESKTOP", "Dot", 1);
+    setenv("DESKTOP_SESSION", "Orbital", 1);
+    setenv("XDG_CURRENT_DESKTOP", "Orbital", 1);
+    setenv("XDG_SESSION_DESKTOP", "Orbital", 1);
 
-    // GLib's plain-text backend: dot-services writes the GTK appearance keys into
+    // GLib's plain-text backend: orbital-services writes the GTK appearance keys into
     // ~/.config/glib-2.0/settings/keyfile, and no dconf daemon is needed.
     setenv("GSETTINGS_BACKEND", "keyfile", 1);
 
     // Qt
     if (isEmptyVariable("WAYLAND_DISPLAY"))
-        setenv("WAYLAND_DISPLAY", "dot-0", 1);
+        setenv("WAYLAND_DISPLAY", "orbital-0", 1);
     setenv("QT_QPA_PLATFORMTHEME", "dot", 1);
 
     // ref:

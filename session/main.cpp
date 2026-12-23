@@ -6,7 +6,7 @@
 
 int main(int argc, char* argv[])
 {
-    useOwnJournalStream("dot-session");
+    useOwnJournalStream("orbital-session");
 
     orbital::base::EventLoop loop;
     Application a(argc, argv, loop);
