@@ -21,7 +21,7 @@ public:
         Critical,
     };
 
-    explicit Notification(dot::base::dbus::Connection *bus);
+    explicit Notification(orbital::base::dbus::Connection *bus);
     ~Notification();
 
     Notification(const Notification &) = delete;
@@ -42,21 +42,21 @@ public:
     void close();
 
     // The user or the server removed it.
-    dot::base::Signal<> closed;
+    orbital::base::Signal<> closed;
     // No server took it, as early in a session.
-    dot::base::Signal<> failed;
+    orbital::base::Signal<> failed;
     // The user clicked it.
-    dot::base::Signal<> activated;
+    orbital::base::Signal<> activated;
 
 private:
     void send();
     void sendClose();
 
-    dot::base::dbus::Connection *m_bus;
-    dot::base::dbus::Proxy m_proxy;
-    dot::base::dbus::Match m_closedMatch;
-    dot::base::dbus::Match m_actionMatch;
-    dot::base::dbus::PendingCall m_call;
+    orbital::base::dbus::Connection *m_bus;
+    orbital::base::dbus::Proxy m_proxy;
+    orbital::base::dbus::Match m_closedMatch;
+    orbital::base::dbus::Match m_actionMatch;
+    orbital::base::dbus::PendingCall m_call;
     std::string m_desktopEntry;
     std::string m_iconName;
     std::string m_summary;

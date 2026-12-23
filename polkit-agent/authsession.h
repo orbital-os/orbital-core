@@ -8,7 +8,7 @@
 #include <memory>
 #include <string>
 
-namespace dot::base {
+namespace orbital::base {
 class LocalSocket;
 class Process;
 }
@@ -43,8 +43,8 @@ private:
     void processLine(const std::string &line);
     void finish(bool gainedAuthorization);
 
-    std::unique_ptr<dot::base::LocalSocket> m_socket;
-    std::unique_ptr<dot::base::Process> m_process;
+    std::unique_ptr<orbital::base::LocalSocket> m_socket;
+    std::unique_ptr<orbital::base::Process> m_process;
     std::string m_buffer;
     bool m_succeeded = false;
     bool m_finished = false;

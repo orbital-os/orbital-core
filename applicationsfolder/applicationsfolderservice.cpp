@@ -22,9 +22,9 @@
 
 #include <linux/fs.h>
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
-static const dot::base::LogCategory kLog("dot.applicationsfolder");
+static const orbital::base::LogCategory kLog("dot.applicationsfolder");
 
 static constexpr char kAction[] = "org.dot.applications-folder.change";
 static constexpr char kStagingPrefix[] = ".dot-staging-";
@@ -54,7 +54,7 @@ public:
 
 static std::string uniqueName(const char *prefix)
 {
-    std::string id = dot::base::Uuid::generate().toString();
+    std::string id = orbital::base::Uuid::generate().toString();
     std::erase(id, '-');
     return prefix + id;
 }
@@ -267,7 +267,7 @@ void ApplicationsFolderService::withCaller(dbus::MethodCall &call, bool ask,
 
     ++m_pending;
     dbus::MethodCall request = call;
-    dot::core::callDetached(
+    orbital::core::callDetached(
             m_bus, check,
             [this, request, answer](const dbus::Reply &reply) mutable {
                 --m_pending;

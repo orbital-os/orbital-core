@@ -8,7 +8,7 @@
 #include "compositorprocess.h"
 #include "testutil.h"
 
-using dot::base::EventLoop;
+using orbital::base::EventLoop;
 using sessiontest::runUntil;
 
 static std::string selfPath()

@@ -19,8 +19,8 @@ public:
     // How long a backlight takes to reach a new value.
     static constexpr std::chrono::milliseconds DefaultFade{250};
 
-    explicit BrightnessManager(dot::base::dbus::Connection *session,
-                               dot::base::dbus::Connection *system);
+    explicit BrightnessManager(orbital::base::dbus::Connection *session,
+                               orbital::base::dbus::Connection *system);
     ~BrightnessManager();
 
     BrightnessManager(const BrightnessManager &) = delete;
@@ -86,16 +86,16 @@ private:
     void handleFileChanged(const std::string &path);
     void handleDdcProbed(uint64_t generation, const std::vector<DdcDisplay> &displays);
 
-    dot::base::dbus::Connection *m_session;
-    dot::base::dbus::Connection *m_system;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
-    dot::base::dbus::Match m_displayStateChanged;
+    orbital::base::dbus::Connection *m_session;
+    orbital::base::dbus::Connection *m_system;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
+    orbital::base::dbus::Match m_displayStateChanged;
     int m_inotify = -1;
     int m_inotifyWatch = 0;
     // Watch descriptors by file.
     std::map<std::string, int> m_watches;
-    dot::base::Timer m_rescanTimer;
-    dot::base::Timer m_fadeTimer;
+    orbital::base::Timer m_rescanTimer;
+    orbital::base::Timer m_fadeTimer;
     // Lets logind's late answers know whether the manager is still there.
     std::shared_ptr<char> m_lifetime = std::make_shared<char>();
     DdcWorker m_ddcWorker;

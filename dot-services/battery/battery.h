@@ -21,14 +21,14 @@ public:
     // The chargeState values of org.dot.Services.Battery.
     enum ChargeState { NoCharge, Charging, Discharging, FullyCharged };
 
-    Battery(dot::base::dbus::Connection *system, dot::base::Settings &settings);
+    Battery(orbital::base::dbus::Connection *system, orbital::base::Settings &settings);
     ~Battery();
 
     Battery(const Battery &) = delete;
     Battery &operator=(const Battery &) = delete;
 
     // org.dot.Services.Battery at /org/dot/Services/Battery.
-    bool publish(dot::base::dbus::Connection *session);
+    bool publish(orbital::base::dbus::Connection *session);
 
     // The UPower device paths of the batteries summed up.
     void setBatteries(std::vector<std::string> paths);
@@ -55,15 +55,15 @@ private:
     void update();
     std::string lastChargedTime() const;
 
-    dot::base::dbus::Connection *m_system;
-    dot::base::Settings &m_settings;
-    dot::base::dbus::Proxy m_device;
-    dot::base::dbus::Match m_propertiesChanged;
-    dot::base::dbus::Match m_prepareForSleep;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    orbital::base::dbus::Connection *m_system;
+    orbital::base::Settings &m_settings;
+    orbital::base::dbus::Proxy m_device;
+    orbital::base::dbus::Match m_propertiesChanged;
+    orbital::base::dbus::Match m_prepareForSleep;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
     Reading m_reading;
     std::vector<std::string> m_batteries;
-    std::vector<dot::base::dbus::Match> m_batteryMatches;
+    std::vector<orbital::base::dbus::Match> m_batteryMatches;
     // Each battery's ChargeThresholdEnabled, by device path.
     std::map<std::string, bool> m_batteryThresholds;
 

@@ -37,7 +37,7 @@ public:
         //! The wl_output name, e.g. eDP-1.
         std::string name;
         //! Where the output is in the compositor's global logical space.
-        dot::base::Rect logicalGeometry;
+        orbital::base::Rect logicalGeometry;
     };
 
     explicit CaptureClient(wl_display *display);

@@ -15,14 +15,14 @@
 #include <unistd.h>
 #include <vector>
 
-static const dot::base::LogCategory kLog("dot.privacy");
+static const orbital::base::LogCategory kLog("dot.privacy");
 
 static constexpr char kVideoClass[] = "0e";
 
 static std::string readAttribute(const std::string &path)
 {
-    const auto contents = dot::base::file::read(path);
-    return contents ? std::string(dot::base::strings::trimmed(*contents)) : std::string();
+    const auto contents = orbital::base::file::read(path);
+    return contents ? std::string(orbital::base::strings::trimmed(*contents)) : std::string();
 }
 
 static bool writeAttribute(const std::string &path, const std::string &value)

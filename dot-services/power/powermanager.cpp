@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-using namespace dot::base;
+using namespace orbital::base;
 
 static constexpr auto s_powerGroup = "Power/";
 

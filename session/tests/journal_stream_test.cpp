@@ -16,9 +16,9 @@
 #include "journalstream.h"
 #include "testutil.h"
 
-using dot::base::EventLoop;
-using dot::base::Process;
-using dot::base::file::TemporaryDirectory;
+using orbital::base::EventLoop;
+using orbital::base::Process;
+using orbital::base::file::TemporaryDirectory;
 using sessiontest::runUntil;
 
 static ino_t inode(int fd)

@@ -14,8 +14,8 @@
 #include "base/strings.h"
 #include "log.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 
 // systemd-coredump's "Process … dumped core." message.
 static const char s_coredumpMessageId[] = "MESSAGE_ID=fc2e22bc6ee647b6b90729ab34a250b1";

@@ -92,7 +92,7 @@ private:
 
 DdcWorker::DdcWorker(Probed probed)
     : m_probed(std::move(probed))
-    , m_loop(dot::base::EventLoop::current()->handle())
+    , m_loop(orbital::base::EventLoop::current()->handle())
     , m_thread([this] { run(); })
 {
 }

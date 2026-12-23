@@ -11,7 +11,7 @@
 
 #include <chrono>
 
-namespace dot::core::runtime {
+namespace orbital::core::runtime {
 
 static constexpr char kService[] = "org.dot.AppRuntime";
 static constexpr char kPath[] = "/AppRuntime";
@@ -78,4 +78,4 @@ std::vector<std::string> runningApplications()
     return appRuntime().call("runningApplications").value<std::vector<std::string>>().value_or(std::vector<std::string>());
 }
 
-} // namespace dot::core::runtime
+} // namespace orbital::core::runtime

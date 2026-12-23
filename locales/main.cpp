@@ -12,12 +12,12 @@ int main(int argc, char *argv[])
     (void)argc;
     (void)argv;
 
-    dot::base::EventLoop loop;
-    static const dot::base::LogCategory log("dot.locales");
+    orbital::base::EventLoop loop;
+    static const orbital::base::LogCategory log("dot.locales");
 
     LocalesService service;
 
-    dot::base::dbus::Connection *bus = dot::base::dbus::Connection::system(&loop);
+    orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
     if (!bus || !service.exportTo(bus) || !bus->requestName("org.dot.Locales")) {
         CF_WARNING(log) << "dot-locales: cannot register on the system bus";
         return 1;

@@ -12,7 +12,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class TextArea;
 class View;
@@ -48,7 +48,7 @@ public:
     // Reopen, Close, OK, Escape or the compositor closed it.
     std::function<void()> onFinished;
 
-    dot::ui::Window *window() const { return m_window.get(); }
+    orbital::ui::Window *window() const { return m_window.get(); }
 
 private:
     class Content;
@@ -69,9 +69,9 @@ private:
     bool m_finished = false;
     bool m_reopening = false;
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
-    std::unique_ptr<dot::ui::Window> m_window;
-    dot::ui::Label *m_text = nullptr;
-    dot::ui::View *m_reportFrame = nullptr;
-    dot::ui::TextArea *m_report = nullptr;
-    dot::base::Subscription m_languageChanged;
+    std::unique_ptr<orbital::ui::Window> m_window;
+    orbital::ui::Label *m_text = nullptr;
+    orbital::ui::View *m_reportFrame = nullptr;
+    orbital::ui::TextArea *m_report = nullptr;
+    orbital::base::Subscription m_languageChanged;
 };

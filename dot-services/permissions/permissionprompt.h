@@ -9,7 +9,7 @@
 #include "base/signal.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
 class Window;
@@ -21,14 +21,14 @@ class PermissionPrompt
 {
 public:
     // What a kind shows between the header and the buttons, and its wording.
-    class Content : public dot::ui::View
+    class Content : public orbital::ui::View
     {
     public:
         virtual std::string title() const = 0;
         virtual std::string description() const = 0;
         virtual std::string accept() const = 0;
         virtual bool ready() const = 0;
-        virtual dot::base::dbus::VariantMap details() const = 0;
+        virtual orbital::base::dbus::VariantMap details() const = 0;
         // Sets its own text again, in the session's new language.
         virtual void retranslate() = 0;
 
@@ -40,7 +40,7 @@ public:
     static bool supports(const std::string &kind);
 
     PermissionPrompt(const std::string &kind, const std::string &appId, const std::string &parentWindow,
-                     const dot::base::dbus::VariantMap &options, dot::base::dbus::MethodCall call);
+                     const orbital::base::dbus::VariantMap &options, orbital::base::dbus::MethodCall call);
     // Replies "failed" when nothing answered yet.
     ~PermissionPrompt();
 
@@ -49,14 +49,14 @@ public:
 
     std::string caller() const { return m_call.message().sender(); }
     // Dismisses the prompt once the caller leaves the bus.
-    void watchCaller(dot::base::dbus::Connection *bus);
+    void watchCaller(orbital::base::dbus::Connection *bus);
     void show();
     void dismiss();
 
     void allow();
     void deny();
 
-    dot::ui::Window *window() const { return m_window.get(); }
+    orbital::ui::Window *window() const { return m_window.get(); }
     Content *content() const { return m_content; }
 
     // Answered or dismissed: the prompt can go.
@@ -73,20 +73,20 @@ public:
 
 private:
     void retranslate();
-    void reply(uint32_t response, const dot::base::dbus::VariantMap &results);
+    void reply(uint32_t response, const orbital::base::dbus::VariantMap &results);
 
-    dot::base::dbus::MethodCall m_call;
+    orbital::base::dbus::MethodCall m_call;
     std::string m_kindIcon;
     std::string m_parentWindow;
     Application m_application;
     bool m_finished = false;
-    dot::base::dbus::NameWatch m_callerWatch;
-    std::unique_ptr<dot::ui::Window> m_window;
+    orbital::base::dbus::NameWatch m_callerWatch;
+    std::unique_ptr<orbital::ui::Window> m_window;
     std::unique_ptr<Content> m_ownedContent;
     Content *m_content = nullptr;
-    dot::ui::Label *m_title = nullptr;
-    dot::ui::Label *m_description = nullptr;
-    dot::ui::DialogButton *m_cancel = nullptr;
-    dot::ui::DialogButton *m_accept = nullptr;
-    dot::base::Subscription m_languageChanged;
+    orbital::ui::Label *m_title = nullptr;
+    orbital::ui::Label *m_description = nullptr;
+    orbital::ui::DialogButton *m_cancel = nullptr;
+    orbital::ui::DialogButton *m_accept = nullptr;
+    orbital::base::Subscription m_languageChanged;
 };

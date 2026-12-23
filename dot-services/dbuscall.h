@@ -15,16 +15,16 @@ namespace services {
 // Calls without keeping the pending call: `done` runs once the answer came,
 // however long the caller lives. Capture only what outlives the call.
 template<typename... Args>
-void callDetached(const dot::base::dbus::Proxy &proxy, const std::string &method,
-                  std::function<void(const dot::base::dbus::Reply &)> done, const Args &...args)
+void callDetached(const orbital::base::dbus::Proxy &proxy, const std::string &method,
+                  std::function<void(const orbital::base::dbus::Reply &)> done, const Args &...args)
 {
-    dot::base::dbus::Connection *connection = proxy.connection();
-    dot::base::dbus::Message call;
+    orbital::base::dbus::Connection *connection = proxy.connection();
+    orbital::base::dbus::Message call;
     if (connection) {
         call = connection->newMethodCall(proxy.service(), proxy.path(), proxy.interface(), method);
         call.append(args...);
     }
-    dot::core::callDetached(connection, call, std::move(done));
+    orbital::core::callDetached(connection, call, std::move(done));
 }
 
 } // namespace services

@@ -27,8 +27,8 @@ private:
     void closeReadyPipe();
     void fail(const std::string& reason);
     void readReady();
-    dot::base::Process m_process;
-    dot::base::Timer m_timeout;
+    orbital::base::Process m_process;
+    orbital::base::Timer m_timeout;
     int m_readFd = -1;
     int m_readWatch = 0;
     bool m_ready = false;

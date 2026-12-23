@@ -32,14 +32,14 @@ public:
 
     // Exports org.dot.Privacy at /org/dot/Privacy on the bus; false
     // when the object cannot be added.
-    bool exportTo(dot::base::dbus::Connection *bus);
+    bool exportTo(orbital::base::dbus::Connection *bus);
 
     // Nothing called for a while and no lock needs this process alive.
     std::function<void()> onIdle;
 
 private:
     // Applies after polkit allowed the caller, and answers the call.
-    void authorize(dot::base::dbus::MethodCall &call, std::function<void()> apply);
+    void authorize(orbital::base::dbus::MethodCall &call, std::function<void()> apply);
     void applyCamera(bool enabled);
     void applyMicrophone(bool enabled);
     std::string flagPath(const char *device) const;
@@ -48,8 +48,8 @@ private:
     std::string m_stateDirectory;
     UsbCameras m_cameras;
     CaptureSwitches m_captureSwitches;
-    dot::base::Timer m_idleTimer;
+    orbital::base::Timer m_idleTimer;
     int m_pendingAuthorizations = 0;
-    dot::base::dbus::Connection *m_bus = nullptr;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    orbital::base::dbus::Connection *m_bus = nullptr;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
 };

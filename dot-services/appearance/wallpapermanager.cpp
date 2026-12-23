@@ -9,8 +9,8 @@
 #include "base/paths.h"
 #include "base/strings.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 namespace fs = std::filesystem;
 
 // An absolute path, "." and ".." resolved by name, no trailing separator.

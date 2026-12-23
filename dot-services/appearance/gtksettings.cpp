@@ -10,9 +10,9 @@
 #include "common/gsettings_keyfile.h"
 #include "log.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
-namespace gsettings = dot::core::gsettings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
+namespace gsettings = orbital::core::gsettings;
 namespace fs = std::filesystem;
 
 static std::string gtk3SettingsIniPath()

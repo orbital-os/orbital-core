@@ -18,7 +18,7 @@
 class Application
 {
 public:
-    Application(int argc, char** argv, dot::base::EventLoop& loop);
+    Application(int argc, char** argv, orbital::base::EventLoop& loop);
     ~Application();
 
     int exec() { return m_loop.run(); }
@@ -40,11 +40,11 @@ private:
     int runSync(const std::string& program, const std::vector<std::string>& args);
 
 private:
-    dot::base::EventLoop& m_loop;
+    orbital::base::EventLoop& m_loop;
     std::unique_ptr<ProcessManager> m_processManager;
-    std::unique_ptr<dot::base::dbus::Object> m_sessionObject;
-    std::unique_ptr<dot::base::SessionLanguage> m_language;
-    dot::base::Timer m_startTimer;
+    std::unique_ptr<orbital::base::dbus::Object> m_sessionObject;
+    std::unique_ptr<orbital::base::SessionLanguage> m_language;
+    orbital::base::Timer m_startTimer;
     int m_terminationWatch = 0;
 };
 

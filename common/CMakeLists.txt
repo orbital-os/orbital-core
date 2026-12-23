@@ -22,6 +22,6 @@ add_library(dot-core-common STATIC
 )
 target_include_directories(dot-core-common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
 target_link_libraries(dot-core-common
-    PUBLIC Dot::ToolkitBase
+    PUBLIC Orbital::ToolkitBase
     PRIVATE PkgConfig::ICU PkgConfig::CommonSystemd
 )

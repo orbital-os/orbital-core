@@ -19,14 +19,14 @@ public:
     enum Level { Unknown, None, Discharging, Low, Critical, Action };
 
     // UPower on `system`, the notification on `session`.
-    BatteryWarning(dot::base::dbus::Connection *system, dot::base::dbus::Connection *session);
+    BatteryWarning(orbital::base::dbus::Connection *system, orbital::base::dbus::Connection *session);
     ~BatteryWarning();
 
     BatteryWarning(const BatteryWarning &) = delete;
     BatteryWarning &operator=(const BatteryWarning &) = delete;
 
 private:
-    void onPropertiesChanged(const dot::base::dbus::VariantMap &changed,
+    void onPropertiesChanged(const orbital::base::dbus::VariantMap &changed,
                              const std::vector<std::string> &invalidated);
     void fetchProperties();
     void fetchCriticalAction();
@@ -34,14 +34,14 @@ private:
     void notify(uint32_t level);
     std::string body(uint32_t level) const;
 
-    dot::base::dbus::Proxy m_upower;
-    dot::base::dbus::Proxy m_device;
-    dot::base::dbus::Match m_changed;
-    dot::base::dbus::PendingCall m_propertiesCall;
-    dot::base::dbus::PendingCall m_actionCall;
+    orbital::base::dbus::Proxy m_upower;
+    orbital::base::dbus::Proxy m_device;
+    orbital::base::dbus::Match m_changed;
+    orbital::base::dbus::PendingCall m_propertiesCall;
+    orbital::base::dbus::PendingCall m_actionCall;
     Notification m_notification;
-    dot::base::Subscription m_failed;
-    dot::base::dbus::VariantMap m_properties;
+    orbital::base::Subscription m_failed;
+    orbital::base::dbus::VariantMap m_properties;
     std::string m_criticalAction;
     bool m_criticalActionKnown = false;
     // GetCriticalAction is in flight; its reply runs update() again.

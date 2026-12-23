@@ -10,7 +10,7 @@
 
 // The session's application runtime, org.dot.AppRuntime, as the other
 // core processes use it. Calls block for at most five seconds.
-namespace dot::core::runtime {
+namespace orbital::core::runtime {
 
 // What an application is started in when the runtime does not start it:
 // this process's environment without its Wayland connection or activation
@@ -29,4 +29,4 @@ bool quitApplication(const std::string& appId);
 bool quitAll();
 std::vector<std::string> runningApplications();
 
-} // namespace dot::core::runtime
+} // namespace orbital::core::runtime

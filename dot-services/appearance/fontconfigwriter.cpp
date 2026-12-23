@@ -10,8 +10,8 @@
 
 #include "fontconfig_template.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 
 // Every family name fontconfig knows, localized names included.
 static std::set<std::string> fontFamilies()

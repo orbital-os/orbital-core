@@ -13,8 +13,8 @@
 #include "base/logging.h"
 #include "base/strings.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 
 static const char login1Service[] = "org.freedesktop.login1";
 static const char polkitService[] = "org.freedesktop.PolicyKit1";

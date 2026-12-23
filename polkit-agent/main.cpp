@@ -8,10 +8,10 @@
 
 int main(int argc, char *argv[])
 {
-    dot::ui::Application app(argc, argv);
+    orbital::ui::Application app(argc, argv);
     app.setApplicationId("dot-polkit-agent");
 
-    PolKitAgentListener listener(dot::base::dbus::Connection::system());
+    PolKitAgentListener listener(orbital::base::dbus::Connection::system());
 
     if (!listener.registerAgent("/org/dot/PolicyKit1/AuthenticationAgent"))
         return -1;

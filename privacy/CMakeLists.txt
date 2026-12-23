@@ -13,7 +13,7 @@ set(SOURCES
 
 add_executable(${TARGET} ${SOURCES})
 target_link_libraries(${TARGET}
-    Dot::ToolkitBase
+    Orbital::ToolkitBase
     dot-core-common
 )
 

@@ -17,8 +17,8 @@
 #include "scheduleutils.h"
 #include "support/wait.h"
 
-using namespace dot::base;
-using namespace dot::display;
+using namespace orbital::base;
+using namespace orbital::display;
 using namespace ScheduleUtils;
 using namespace std::chrono;
 using namespace std::chrono_literals;

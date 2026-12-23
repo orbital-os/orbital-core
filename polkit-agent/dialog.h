@@ -8,7 +8,7 @@
 #include <memory>
 #include <string>
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
 class TextField;
@@ -43,7 +43,7 @@ public:
     const std::string &notice() const { return m_notice; }
     bool noticeIsError() const { return m_noticeIsError; }
 
-    dot::ui::Window *window() const { return m_window.get(); }
+    orbital::ui::Window *window() const { return m_window.get(); }
 
     // Authenticate or Return with a password typed.
     std::function<void()> onAccepted;
@@ -67,10 +67,10 @@ private:
     std::string m_notice;
     bool m_noticeIsError = false;
 
-    std::unique_ptr<dot::ui::Window> m_window;
-    dot::ui::TextField *m_passwordInput = nullptr;
-    dot::ui::Label *m_noticeLabel = nullptr;
-    dot::ui::DialogButton *m_doneButton = nullptr;
+    std::unique_ptr<orbital::ui::Window> m_window;
+    orbital::ui::TextField *m_passwordInput = nullptr;
+    orbital::ui::Label *m_noticeLabel = nullptr;
+    orbital::ui::DialogButton *m_doneButton = nullptr;
 };
 
 #endif // DIALOG_H

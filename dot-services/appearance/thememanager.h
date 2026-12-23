@@ -14,7 +14,7 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace dot::powerprofiles {
+namespace orbital::powerprofiles {
 class PowerProfiles;
 }
 
@@ -25,8 +25,8 @@ class WallpaperManager;
 class ThemeManager
 {
 public:
-    ThemeManager(dot::base::Settings &settings, dot::base::dbus::Connection *session,
-                 dot::base::dbus::Connection *system);
+    ThemeManager(orbital::base::Settings &settings, orbital::base::dbus::Connection *session,
+                 orbital::base::dbus::Connection *system);
     ~ThemeManager();
 
     ThemeManager(const ThemeManager &) = delete;
@@ -96,7 +96,7 @@ public:
     void updateFontConfig();
 
     // After any change the interface announces.
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     FontConfig fontConfig();
@@ -105,14 +105,14 @@ private:
     template<typename T>
     void write(const std::string &key, const T &value);
 
-    dot::base::Settings &m_settings;
-    dot::base::dbus::Connection *m_session;
+    orbital::base::Settings &m_settings;
+    orbital::base::dbus::Connection *m_session;
     std::unique_ptr<WallpaperManager> m_wallpaperManager;
     std::unique_ptr<LoginBackground> m_loginBackground;
     std::unique_ptr<ScheduledFeature> m_darkMode;
-    std::unique_ptr<dot::powerprofiles::PowerProfiles> m_powerProfiles;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::unique_ptr<orbital::powerprofiles::PowerProfiles> m_powerProfiles;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 
     bool m_continuousCorners = true;
     bool m_reduceTransparency = false;

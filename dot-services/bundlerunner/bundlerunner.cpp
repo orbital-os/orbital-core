@@ -12,7 +12,7 @@
 #include "common/runtime_client.h"
 #include "log.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 static constexpr const char *kPath = "/org/dot/Services/BundleRunner";
 static constexpr const char *kInterface = "org.dot.Services.BundleRunner";
@@ -87,7 +87,7 @@ void BundleRunner::open(const std::string &path)
         CF_WARNING(services::log()) << "Cannot read the bundle" << path;
         return;
     }
-    dot::core::runtime::launchCommand(entry->command(), entry->workingDirectory, entry->id);
+    orbital::core::runtime::launchCommand(entry->command(), entry->workingDirectory, entry->id);
 }
 
 void BundleRunner::installed()

@@ -28,10 +28,10 @@ static std::optional<double> parseAngle(std::string_view text, size_t degreeDigi
     const std::string_view digits = text.substr(1);
     if (digits.size() != degreeDigits + 2 && digits.size() != degreeDigits + 4)
         return std::nullopt;
-    const auto degrees = dot::base::strings::toNumber<int>(digits.substr(0, degreeDigits));
-    const auto minutes = dot::base::strings::toNumber<int>(digits.substr(degreeDigits, 2));
+    const auto degrees = orbital::base::strings::toNumber<int>(digits.substr(0, degreeDigits));
+    const auto minutes = orbital::base::strings::toNumber<int>(digits.substr(degreeDigits, 2));
     const auto seconds = digits.size() > degreeDigits + 2
-            ? dot::base::strings::toNumber<int>(digits.substr(degreeDigits + 2))
+            ? orbital::base::strings::toNumber<int>(digits.substr(degreeDigits + 2))
             : std::optional<int>(0);
     if (!degrees || !minutes || !seconds)
         return std::nullopt;
@@ -163,15 +163,15 @@ std::optional<Coordinates> zoneCoordinates(const std::string &zoneId,
     if (zoneId.empty())
         return std::nullopt;
     for (const std::string &path : tables) {
-        const std::optional<std::string> contents = dot::base::file::read(path);
+        const std::optional<std::string> contents = orbital::base::file::read(path);
         if (!contents)
             continue;
-        for (const std::string_view rawLine : dot::base::strings::splitViews(*contents, '\n')) {
-            const std::string_view line = dot::base::strings::trimmed(rawLine);
+        for (const std::string_view rawLine : orbital::base::strings::splitViews(*contents, '\n')) {
+            const std::string_view line = orbital::base::strings::trimmed(rawLine);
             if (line.empty() || line.front() == '#')
                 continue;
             // Country codes, coordinates, zone, comment.
-            const std::vector<std::string_view> fields = dot::base::strings::splitViews(line, '\t');
+            const std::vector<std::string_view> fields = orbital::base::strings::splitViews(line, '\t');
             if (fields.size() < 3 || fields[2] != zoneId)
                 continue;
             const std::string_view iso = fields[1];

@@ -19,10 +19,10 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using namespace dot;
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 // Wide enough for the report, whose lines do not wrap.
 static constexpr double kWidth = 520;

@@ -8,7 +8,7 @@ int main(int argc, char* argv[])
 {
     useOwnJournalStream("dot-session");
 
-    dot::base::EventLoop loop;
+    orbital::base::EventLoop loop;
     Application a(argc, argv, loop);
 
     return a.exec();

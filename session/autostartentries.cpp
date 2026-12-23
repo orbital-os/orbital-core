@@ -12,8 +12,8 @@
 #include "base/strings.h"
 
 namespace fs = std::filesystem;
-namespace base = dot::base;
-namespace strings = dot::base::strings;
+namespace base = orbital::base;
+namespace strings = orbital::base::strings;
 
 static std::vector<std::string> desktopFiles(const std::string& directory)
 {

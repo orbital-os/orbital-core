@@ -24,7 +24,7 @@ class SoftwareUpdate;
 class ThemeManager;
 class WaylandIdle;
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 }
 
@@ -44,10 +44,10 @@ private:
     // This process's dialogs follow the appearance it keeps itself.
     void applyTheme();
 
-    dot::base::dbus::Connection *m_session;
-    dot::base::dbus::Connection *m_system;
+    orbital::base::dbus::Connection *m_session;
+    orbital::base::dbus::Connection *m_system;
     // ~/.config/dot/services.conf, which every part shares.
-    dot::base::Settings m_settings;
+    orbital::base::Settings m_settings;
     std::unique_ptr<WaylandIdle> m_idle;
     std::unique_ptr<ThemeManager> m_themeManager;
     std::unique_ptr<BrightnessManager> m_brightnessManager;
@@ -62,7 +62,7 @@ private:
     std::unique_ptr<ProxyService> m_proxyService;
     std::unique_ptr<SoftwareUpdate> m_softwareUpdate;
     std::unique_ptr<BundleRunner> m_bundleRunner;
-    dot::base::Subscription m_themeChanged;
+    orbital::base::Subscription m_themeChanged;
 };
 
 #endif // APPLICATION_H

@@ -7,7 +7,7 @@
 
 #include "log.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 static bool flag(const dbus::VariantMap &values, const char *name, bool fallback)
 {

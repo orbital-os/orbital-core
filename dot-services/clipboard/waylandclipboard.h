@@ -26,8 +26,8 @@ public:
     const ClipboardData *data() const;
     void setData(ClipboardData data);
 
-    dot::base::Signal<> availabilityChanged;
-    dot::base::Signal<> dataChanged;
+    orbital::base::Signal<> availabilityChanged;
+    orbital::base::Signal<> dataChanged;
 
 private:
     class Private;

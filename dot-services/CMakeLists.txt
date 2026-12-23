@@ -1,7 +1,7 @@
 project(dot-services)
 set(TARGET dot-services)
 
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 find_package(DotClients REQUIRED COMPONENTS display update powerprofiles)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(ServicesSystemd REQUIRED IMPORTED_TARGET libsystemd)
@@ -89,10 +89,10 @@ target_compile_definitions(${TARGET} PRIVATE
 )
 
 target_link_libraries(${TARGET} PRIVATE
-        Dot::Toolkit
-        Dot::DisplayClient
-        Dot::UpdateClient
-        Dot::PowerProfilesClient
+        Orbital::Toolkit
+        Orbital::DisplayClient
+        Orbital::UpdateClient
+        Orbital::PowerProfilesClient
         dot-core-common
         dot-clipboard-backend
         dot-idle-backend

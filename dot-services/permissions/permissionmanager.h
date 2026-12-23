@@ -14,7 +14,7 @@ class PermissionPrompt;
 class PermissionManager
 {
 public:
-    explicit PermissionManager(dot::base::dbus::Connection *session);
+    explicit PermissionManager(orbital::base::dbus::Connection *session);
     ~PermissionManager();
 
     PermissionManager(const PermissionManager &) = delete;
@@ -29,11 +29,11 @@ public:
 private:
     // Replies (response, results): 0 allowed, 1 denied or dismissed, 2 failed.
     // results carries whatever the kind's content chose.
-    void prompt(dot::base::dbus::MethodCall &call);
-    void dismiss(dot::base::dbus::MethodCall &call);
+    void prompt(orbital::base::dbus::MethodCall &call);
+    void dismiss(orbital::base::dbus::MethodCall &call);
     void remove(const std::string &token);
 
-    dot::base::dbus::Connection *m_session;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    orbital::base::dbus::Connection *m_session;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
     std::map<std::string, std::unique_ptr<PermissionPrompt>> m_prompts;
 };

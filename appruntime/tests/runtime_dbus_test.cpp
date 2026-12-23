@@ -18,7 +18,7 @@
 
 #include <gtest/gtest.h>
 
-using namespace dot::base;
+using namespace orbital::base;
 
 static constexpr char kService[] = "org.dot.AppRuntime";
 static constexpr char kPath[] = "/AppRuntime";

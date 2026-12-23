@@ -17,8 +17,8 @@ public:
     int addTimeout(int milliseconds);
     void removeTimeout(int id);
 
-    dot::base::Signal<int, int> timeoutReached;
-    dot::base::Signal<> resumed;
+    orbital::base::Signal<int, int> timeoutReached;
+    orbital::base::Signal<> resumed;
 
 private:
     class Private;

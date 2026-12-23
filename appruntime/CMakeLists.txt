@@ -16,7 +16,7 @@ set(SOURCES
 add_executable(${TARGET} ${SOURCES})
 target_link_libraries(${TARGET}
     dot-core-common
-    Dot::ToolkitBase
+    Orbital::ToolkitBase
     PkgConfig::Systemd
 )
 

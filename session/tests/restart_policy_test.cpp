@@ -6,7 +6,7 @@
 #include "restartpolicy.h"
 #include "testutil.h"
 
-using dot::base::EventLoop;
+using orbital::base::EventLoop;
 using sessiontest::runFor;
 using sessiontest::runUntil;
 

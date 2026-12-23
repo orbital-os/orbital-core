@@ -14,7 +14,7 @@
 class ProxyService
 {
 public:
-    explicit ProxyService(dot::base::dbus::Connection *session);
+    explicit ProxyService(orbital::base::dbus::Connection *session);
     ~ProxyService();
 
     ProxyService(const ProxyService &) = delete;
@@ -24,9 +24,9 @@ private:
     void reload();
     void publishEnvironment();
 
-    dot::base::dbus::Connection *m_session;
-    dot::base::FileWatch m_watch;
-    dot::base::Timer m_reloadTimer;
+    orbital::base::dbus::Connection *m_session;
+    orbital::base::FileWatch m_watch;
+    orbital::base::Timer m_reloadTimer;
     std::map<std::string, std::string> m_environment;
     bool m_environmentPublished = false;
 };

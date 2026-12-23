@@ -46,7 +46,7 @@ endforeach()
 
 target_include_directories(dot-screenrecorder PRIVATE ${protocol_dir})
 target_link_libraries(dot-screenrecorder PRIVATE
-    Dot::ToolkitBase
+    Orbital::ToolkitBase
     PkgConfig::WaylandClient
     PkgConfig::Gbm
     PkgConfig::FFmpeg

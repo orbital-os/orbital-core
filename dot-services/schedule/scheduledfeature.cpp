@@ -6,7 +6,7 @@
 #include <algorithm>
 
 using namespace std::chrono_literals;
-using namespace dot::base;
+using namespace orbital::base;
 using ScheduleUtils::DateTime;
 
 // kManualAnimationDuration and kAutomaticAnimationDuration.

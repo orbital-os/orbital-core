@@ -8,7 +8,7 @@
 
 namespace services {
 
-const dot::base::LogCategory &log();
+const orbital::base::LogCategory &log();
 
 } // namespace services
 

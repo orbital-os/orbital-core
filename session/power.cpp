@@ -6,7 +6,7 @@
 #include "base/dbus.h"
 #include "logs.h"
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
 static bool callLogind(const std::string& method)
 {

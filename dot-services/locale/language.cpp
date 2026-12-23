@@ -16,10 +16,10 @@
 #include "common/environment.h"
 #include "common/language_environment.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
-using dot::i18n::tr;
-namespace language = dot::core::language;
+using namespace orbital::base;
+using namespace orbital::base::strings;
+using orbital::i18n::tr;
+namespace language = orbital::core::language;
 
 static void removeAll(std::vector<std::string> &list, const std::string &value)
 {
@@ -99,7 +99,7 @@ std::vector<std::string> Language::preferredLanguages() const
 
 std::map<std::string, std::string> Language::environment() const
 {
-    dot::core::Environment environment = dot::core::processEnvironment();
+    orbital::core::Environment environment = orbital::core::processEnvironment();
     language::apply(environment, preferredLanguages(), toAsciiUpper(m_settings.stringValue("Region/region")));
     std::map<std::string, std::string> variables;
     for (const auto &[name, value] : environment) {

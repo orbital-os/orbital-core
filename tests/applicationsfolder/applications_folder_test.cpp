@@ -14,7 +14,7 @@
 #include <unistd.h>
 
 namespace fs = std::filesystem;
-namespace file = dot::base::file;
+namespace file = orbital::base::file;
 
 class ApplicationsFolderTest : public ::testing::Test
 {
@@ -52,7 +52,7 @@ protected:
         return staging;
     }
 
-    dot::base::EventLoop m_loop;
+    orbital::base::EventLoop m_loop;
     file::TemporaryDirectory m_root {fs::temp_directory_path().string(), "dot-test-"};
     std::string m_folder;
     std::unique_ptr<ApplicationsFolderService> m_service;

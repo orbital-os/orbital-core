@@ -3,7 +3,7 @@
 
 #include "base/event_loop.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 PermissionManager::PermissionManager(dbus::Connection *session)
     : m_session(session)

@@ -18,8 +18,8 @@
 #include "ui/test_input.h"
 #include "ui/window.h"
 
-using namespace dot;
-using namespace dot::base;
+using namespace orbital;
+using namespace orbital::base;
 using namespace std::chrono_literals;
 
 namespace {

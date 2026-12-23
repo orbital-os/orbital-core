@@ -11,9 +11,9 @@
 
 #include <signal.h>
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
-static const dot::base::LogCategory kLog("dot.appruntime");
+static const orbital::base::LogCategory kLog("dot.appruntime");
 
 // (sv) and (sa(sv)): unit properties and auxiliary units.
 using UnitProperty = std::tuple<std::string, dbus::Variant>;
@@ -66,7 +66,7 @@ void ApplicationScope::adopt(const std::string &appId, uint32_t pid)
     };
     dbus::Message call = managerCall(bus, "StartTransientUnit");
     call.append(unitName(appId, pid), std::string("fail"), properties, std::vector<AuxiliaryUnit>());
-    dot::core::callDetached(bus, call, [appId, pid](const dbus::Reply &reply) {
+    orbital::core::callDetached(bus, call, [appId, pid](const dbus::Reply &reply) {
         if (reply.isError())
             CF_WARNING(kLog) << "AppRuntime: no systemd scope for" << appId << pid << reply.error().message;
     });
@@ -91,7 +91,7 @@ bool ApplicationScope::killAllOf(uint32_t pid)
     list.append(std::vector<std::string> {"active", "activating", "deactivating"},
                 std::vector<std::string> {"app-dot-*-" + std::to_string(pid) + ".scope"});
     // The session connection outlives the call.
-    dot::core::callDetached(bus, list, [pid](const dbus::Reply &reply) {
+    orbital::core::callDetached(bus, list, [pid](const dbus::Reply &reply) {
         std::vector<UnitInfo> units;
         if (!reply.read(units)) {
             CF_WARNING(kLog) << "AppRuntime: cannot list the application scopes:" << reply.error().message;
@@ -127,7 +127,7 @@ void ApplicationScope::stopAll()
     dbus::Message list = managerCall(bus, "ListUnitsByPatterns");
     list.append(std::vector<std::string> {"active", "activating"}, std::vector<std::string> {"app-*.scope"});
     // The session connection outlives the call.
-    dot::core::callDetached(bus, list, [bus](const dbus::Reply &reply) {
+    orbital::core::callDetached(bus, list, [bus](const dbus::Reply &reply) {
         std::vector<UnitInfo> units;
         if (!reply.read(units)) {
             CF_WARNING(kLog) << "AppRuntime: cannot list the application scopes:" << reply.error().message;

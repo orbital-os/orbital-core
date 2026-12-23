@@ -13,7 +13,7 @@
 
 #include <gtest/gtest.h>
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

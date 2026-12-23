@@ -1,4 +1,4 @@
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 
 add_executable(dot-polkit-agent
     main.cpp
@@ -11,7 +11,7 @@ add_executable(dot-polkit-agent
 )
 set_target_properties(dot-polkit-agent PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
 
-target_link_libraries(dot-polkit-agent PRIVATE Dot::Toolkit)
+target_link_libraries(dot-polkit-agent PRIVATE Orbital::Toolkit)
 
 install(TARGETS dot-polkit-agent
     DESTINATION ${CMAKE_INSTALL_BINDIR}

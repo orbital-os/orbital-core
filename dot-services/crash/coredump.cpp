@@ -14,8 +14,8 @@
 
 #include "base/strings.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 
 static const std::string s_scopePrefix = "app-dot-";
 static const std::string s_scopeSuffix = ".scope";

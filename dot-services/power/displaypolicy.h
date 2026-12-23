@@ -28,7 +28,7 @@ public:
     // names the compositor's display service, which tests run themselves.
     // Without `idle`, as in tests, the caller reports idleness itself.
     DisplayPolicy(WaylandIdle *idle, BrightnessManager *brightness,
-                  dot::base::dbus::Connection *session, dot::base::dbus::Connection *system,
+                  orbital::base::dbus::Connection *session, orbital::base::dbus::Connection *system,
                   const std::string &displayService = "org.dot.DisplayConfig");
     ~DisplayPolicy();
 
@@ -51,7 +51,7 @@ private:
 
     void onPrepareForSleep(bool sleeping);
     void onScreenSaverActiveChanged(bool active);
-    void onLogindPropertiesChanged(const dot::base::dbus::VariantMap &changedProperties,
+    void onLogindPropertiesChanged(const orbital::base::dbus::VariantMap &changedProperties,
                                    const std::vector<std::string> &invalidatedProperties);
     void onSuspendTimerTimeout();
     void onDisplayStateChanged();
@@ -70,20 +70,20 @@ private:
     bool hasNativeDisplayPower() const;
     bool setDisplayPower(bool on);
     void requestDockedLid(bool closed);
-    void finishDockedLid(bool closed, bool succeeded, dot::display::ErrorCode error);
+    void finishDockedLid(bool closed, bool succeeded, orbital::display::ErrorCode error);
     int screenBrightness() const;
     void setScreenBrightness(int value, std::chrono::milliseconds fade);
 
     WaylandIdle *m_idle;
     BrightnessManager *m_brightness;
-    dot::base::dbus::Proxy m_screenSaver;
-    dot::base::dbus::Proxy m_logind;
-    dot::display::DisplayClient m_display;
-    std::vector<dot::base::dbus::Match> m_matches;
-    std::vector<dot::base::Subscription> m_idleSubscriptions;
-    dot::base::Subscription m_displayStateChanged;
-    dot::base::dbus::PendingCall m_suspendCall;
-    dot::base::dbus::PendingCall m_inhibitCall;
+    orbital::base::dbus::Proxy m_screenSaver;
+    orbital::base::dbus::Proxy m_logind;
+    orbital::display::DisplayClient m_display;
+    std::vector<orbital::base::dbus::Match> m_matches;
+    std::vector<orbital::base::Subscription> m_idleSubscriptions;
+    orbital::base::Subscription m_displayStateChanged;
+    orbital::base::dbus::PendingCall m_suspendCall;
+    orbital::base::dbus::PendingCall m_inhibitCall;
     std::set<int> m_idleIds;
     // One of the watched durations has passed since the user last came back.
     bool m_away = false;
@@ -112,15 +112,15 @@ private:
     bool m_dockedLidRecheck = false;
     int m_dockedLidRetries = 0;
     uint64_t m_dockedLidSerial = 0;
-    dot::base::Timer m_dockedLidRetryTimer;
+    orbital::base::Timer m_dockedLidRetryTimer;
     std::tuple<std::string, uint64_t, uint64_t> m_displayTopology;
 
-    dot::base::dbus::UnixFd m_lidSwitchInhibitor;
+    orbital::base::dbus::UnixFd m_lidSwitchInhibitor;
     bool m_lidSwitchInhibiting = false;
 
-    dot::base::Timer m_suspendTimer;
-    dot::base::Timer m_wakeTimer;
-    dot::base::ElapsedTimer m_displayOffTimer;
+    orbital::base::Timer m_suspendTimer;
+    orbital::base::Timer m_wakeTimer;
+    orbital::base::ElapsedTimer m_displayOffTimer;
 };
 
 #endif // DISPLAYPOLICY_H

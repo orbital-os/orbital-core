@@ -9,9 +9,9 @@
 
 #include "base/i18n.h"
 
-using namespace dot::base;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital::base;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 static const char displayDevice[] = "/org/freedesktop/UPower/devices/DisplayDevice";
 

@@ -21,10 +21,10 @@
 #include <utility>
 #include <unistd.h>
 
-namespace dot::core::language {
+namespace orbital::core::language {
 
-namespace base = dot::base;
-namespace strings = dot::base::strings;
+namespace base = orbital::base;
+namespace strings = orbital::base::strings;
 
 static void removeDuplicates(std::vector<std::string>& list)
 {
@@ -288,4 +288,4 @@ void apply(Environment& environment)
     language::apply(environment, preferredLanguages(), region());
 }
 
-} // namespace dot::core::language
+} // namespace orbital::core::language

@@ -11,18 +11,18 @@
 #include "testutil.h"
 #include "xwaylandenvironment.h"
 
-using dot::base::EventLoop;
-using dot::base::file::TemporaryDirectory;
+using orbital::base::EventLoop;
+using orbital::base::file::TemporaryDirectory;
 using sessiontest::runUntil;
 
-namespace json = dot::base::json;
+namespace json = orbital::base::json;
 
 static void publish(const std::string& path, const std::string& display, const std::string& authority)
 {
     json::Value document = json::Value::object();
     document.insert("DISPLAY", display);
     document.insert("XAUTHORITY", authority);
-    ASSERT_TRUE(dot::base::file::writeAtomically(path, document.serialize(false)));
+    ASSERT_TRUE(orbital::base::file::writeAtomically(path, document.serialize(false)));
 }
 
 static bool isEmptyVariable(const char* name)
@@ -114,16 +114,16 @@ TEST(XwaylandEnvironment, realCompositor)
     XwaylandEnvironment environment;
     Resolved resolved;
     track(environment, resolved);
-    dot::base::Process compositor(&loop);
-    dot::core::Environment childEnvironment = dot::core::processEnvironment();
+    orbital::base::Process compositor(&loop);
+    orbital::core::Environment childEnvironment = orbital::core::processEnvironment();
     childEnvironment["XDG_RUNTIME_DIR"] = runtime.path();
-    compositor.setEnvironment(dot::core::environmentEntries(childEnvironment));
+    compositor.setEnvironment(orbital::core::environmentEntries(childEnvironment));
     ASSERT_TRUE(compositor.start(binary, {"--no-drm", "--socket", "session-test", "--xwayland-shm",
                                           "--xwayland-ready-file", environment.readinessFile()}));
     environment.waitForReady(10000);
     ASSERT_TRUE(runUntil(loop, [&] { return resolved.results.size() == 1; }, 12000));
     EXPECT_TRUE(resolved.results.front()) << compositor.standardError();
-    dot::base::Process client(&loop);
+    orbital::base::Process client(&loop);
     int clientCode = -1;
     client.onFinished = [&clientCode](int code, bool) { clientCode = code; };
     ASSERT_TRUE(client.start("xdpyinfo"));
@@ -146,10 +146,10 @@ TEST(XwaylandEnvironment, disabledXwaylandKeepsNativeCompositor)
     XwaylandEnvironment environment;
     Resolved resolved;
     track(environment, resolved);
-    dot::base::Process compositor(&loop);
-    dot::core::Environment childEnvironment = dot::core::processEnvironment();
+    orbital::base::Process compositor(&loop);
+    orbital::core::Environment childEnvironment = orbital::core::processEnvironment();
     childEnvironment["XDG_RUNTIME_DIR"] = runtime.path();
-    compositor.setEnvironment(dot::core::environmentEntries(childEnvironment));
+    compositor.setEnvironment(orbital::core::environmentEntries(childEnvironment));
     ASSERT_TRUE(compositor.start(binary, {"--no-drm", "--socket", "session-test", "--no-xwayland",
                                           "--xwayland-ready-file", environment.readinessFile()}));
     ASSERT_TRUE(runUntil(loop, [&] { return std::filesystem::exists(runtime.path() + "/session-test"); }, 3000));

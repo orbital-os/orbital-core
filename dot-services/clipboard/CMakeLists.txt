@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     project(dot-clipboard LANGUAGES C CXX)
-    find_package(DotToolkit REQUIRED)
+    find_package(OrbitalToolkit REQUIRED)
 endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(ClipboardWayland REQUIRED IMPORTED_TARGET wayland-client)
@@ -21,7 +21,7 @@ add_library(dot-clipboard-backend STATIC
     clipboard.cpp clipboard.h waylandclipboard.cpp waylandclipboard.h ${header} ${code})
 set_target_properties(dot-clipboard-backend PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
 target_include_directories(dot-clipboard-backend PRIVATE ${CLIPBOARD_GENERATED_DIR})
-target_link_libraries(dot-clipboard-backend PUBLIC Dot::ToolkitBase
+target_link_libraries(dot-clipboard-backend PUBLIC Orbital::ToolkitBase
     PRIVATE PkgConfig::ClipboardWayland)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     add_executable(clipboard-service-test-helper tests/service_helper.cpp)

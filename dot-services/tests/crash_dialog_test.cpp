@@ -13,7 +13,7 @@
 
 #include <csignal>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 template<typename T>
 static T *findFirst(View *view)

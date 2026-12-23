@@ -22,7 +22,7 @@
 #include "softwareupdate/softwareupdate.h"
 #include "support/wait.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 using namespace std::chrono_literals;
 
 namespace {

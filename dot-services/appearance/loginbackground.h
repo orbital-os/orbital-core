@@ -20,7 +20,7 @@ class WallpaperManager;
 class LoginBackground
 {
 public:
-    LoginBackground(WallpaperManager &wallpapers, dot::base::dbus::Connection *system);
+    LoginBackground(WallpaperManager &wallpapers, orbital::base::dbus::Connection *system);
 
     LoginBackground(const LoginBackground &) = delete;
     LoginBackground &operator=(const LoginBackground &) = delete;
@@ -29,10 +29,10 @@ private:
     void send();
 
     WallpaperManager &m_wallpapers;
-    dot::base::dbus::Connection *m_system;
+    orbital::base::dbus::Connection *m_system;
     // A wallpaper, its type and its colour often change together: one send.
-    dot::base::Timer m_pending;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::base::Timer m_pending;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };
 
 #endif // LOGINBACKGROUND_H

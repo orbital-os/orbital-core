@@ -30,13 +30,13 @@
 #include "userdirectories.h"
 #include "xwaylandenvironment.h"
 
-namespace base = dot::base;
-namespace strings = dot::base::strings;
-namespace dbus = dot::base::dbus;
-namespace runtime = dot::core::runtime;
+namespace base = orbital::base;
+namespace strings = orbital::base::strings;
+namespace dbus = orbital::base::dbus;
+namespace runtime = orbital::core::runtime;
 using namespace std::chrono_literals;
-using dot::i18n::format;
-using dot::i18n::tr;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 static constexpr char kCompositor[] = "/usr/bin/dot-compositor";
 

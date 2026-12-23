@@ -34,7 +34,7 @@ public:
 
     // Exports org.dot.ApplicationsFolder at /org/dot/ApplicationsFolder;
     // false when the object cannot be added.
-    bool exportTo(dot::base::dbus::Connection *bus);
+    bool exportTo(orbital::base::dbus::Connection *bus);
 
     // The work itself, for the caller with that user id; each answers the
     // path it made, or empty after setting `error`.
@@ -50,14 +50,14 @@ public:
 private:
     // Calls `then` with the caller's user id once polkit agreed, asking an
     // administrator when `ask` is set; replies with an error otherwise.
-    void withCaller(dot::base::dbus::MethodCall &call, bool ask,
-                    std::function<void(dot::base::dbus::MethodCall &, uint32_t)> then);
+    void withCaller(orbital::base::dbus::MethodCall &call, bool ask,
+                    std::function<void(orbital::base::dbus::MethodCall &, uint32_t)> then);
     // The staging folder's name when `path` is one the user owns.
     std::string stagingName(uint32_t user, const std::string &path) const;
 
     Paths m_paths;
-    dot::base::Timer m_idleTimer;
-    dot::base::dbus::Connection *m_bus = nullptr;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    orbital::base::Timer m_idleTimer;
+    orbital::base::dbus::Connection *m_bus = nullptr;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
     int m_pending = 0;
 };

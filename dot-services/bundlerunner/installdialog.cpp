@@ -19,10 +19,10 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace ui = dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::update::Installer;
+namespace ui = orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::update::Installer;
 
 static constexpr double kStopButton = 24;
 static constexpr double kStopGlyph = 16;

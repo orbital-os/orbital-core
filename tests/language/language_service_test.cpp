@@ -19,9 +19,9 @@
 #include "locale/language.h"
 #include "support/wait.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 using namespace std::chrono_literals;
-namespace language = dot::core::language;
+namespace language = orbital::core::language;
 
 namespace {
 

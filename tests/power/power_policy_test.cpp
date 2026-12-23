@@ -19,8 +19,8 @@
 #include "power/displaypolicy.h"
 #include "support/wait.h"
 
-using namespace dot::base;
-using namespace dot::display;
+using namespace orbital::base;
+using namespace orbital::display;
 using namespace std::chrono_literals;
 
 static const char displayService[] = "org.dot.DisplayConfig.PowerTest";

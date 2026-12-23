@@ -15,7 +15,7 @@
 #include "shellprocess.h"
 #include "testutil.h"
 
-using dot::base::EventLoop;
+using orbital::base::EventLoop;
 using sessiontest::runUntil;
 
 static std::string selfPath()
@@ -248,12 +248,12 @@ static int runPrivilegedChild(int argc, char** argv)
         return 7;
 
     EventLoop loop;
-    dot::base::Process grandchild(&loop);
-    dot::core::Environment environment = dot::core::processEnvironment();
+    orbital::base::Process grandchild(&loop);
+    orbital::core::Environment environment = orbital::core::processEnvironment();
     environment.erase("WAYLAND_SOCKET");
     environment["SHELL_TEST_CHILD"] = "grandchild";
     environment["SHELL_TEST_PRIVILEGED_FD"] = std::to_string(fd);
-    grandchild.setEnvironment(dot::core::environmentEntries(environment));
+    grandchild.setEnvironment(orbital::core::environmentEntries(environment));
     int exitCode = 8;
     grandchild.onFinished = [&exitCode](int code, bool) {
         exitCode = code;

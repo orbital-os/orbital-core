@@ -28,7 +28,7 @@ class SoftwareUpdate
 public:
     // The object, the notifications and the restart on `session`. `settings`
     // keeps the time of the last check and the boot that installed updates.
-    SoftwareUpdate(dot::base::dbus::Connection *session, dot::base::Settings &settings);
+    SoftwareUpdate(orbital::base::dbus::Connection *session, orbital::base::Settings &settings);
     ~SoftwareUpdate();
 
     SoftwareUpdate(const SoftwareUpdate &) = delete;
@@ -56,14 +56,14 @@ private:
     std::vector<std::tuple<std::string, std::string, std::string>> updateList() const;
     std::string stateName() const;
 
-    dot::base::dbus::Connection *m_session;
-    dot::base::Settings &m_settings;
-    std::unique_ptr<dot::update::Updates> m_updates;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    orbital::base::dbus::Connection *m_session;
+    orbital::base::Settings &m_settings;
+    std::unique_ptr<orbital::update::Updates> m_updates;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
     Notification m_updatesNotification;
     Notification m_installedNotification;
-    std::vector<dot::base::Subscription> m_subscriptions;
-    dot::base::Timer m_timer;
+    std::vector<orbital::base::Subscription> m_subscriptions;
+    orbital::base::Timer m_timer;
     bool m_backgroundCheck = false;
     // The list goes out with a change of state only, not with every step
     // of an update.

@@ -23,7 +23,7 @@ public:
         std::function<void()> updateFontConfig;
     };
 
-    Language(dot::base::Settings &settings, dot::base::dbus::Connection *session,
+    Language(orbital::base::Settings &settings, orbital::base::dbus::Connection *session,
              Appearance appearance);
     ~Language();
 
@@ -70,7 +70,7 @@ public:
     std::function<void(const std::map<std::string, std::string> &variables)> updateLoginLanguage;
     // Asks dot-locales for a locale the system lacks; `done` tells
     // whether it is there now.
-    std::function<dot::base::dbus::PendingCall(const std::string &locale, std::function<void(bool)> done)>
+    std::function<orbital::base::dbus::PendingCall(const std::string &locale, std::function<void(bool)> done)>
             generateLocale;
 
 private:
@@ -79,19 +79,19 @@ private:
     // generated, then programs get the variables again, now with its dates
     // and numbers.
     void prepareLocale();
-    void prepareLocale(const std::string &locale, dot::base::dbus::PendingCall &call);
+    void prepareLocale(const std::string &locale, orbital::base::dbus::PendingCall &call);
     // Writes the [Region] key, or removes it for an empty value, then tells
     // the session.
     void setRegionalValue(const std::string &key, const std::string &value);
     void emitLanguageChanged();
 
-    dot::base::Settings &m_settings;
-    dot::base::dbus::Connection *m_session;
+    orbital::base::Settings &m_settings;
+    orbital::base::dbus::Connection *m_session;
     Appearance m_appearance;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
     std::unique_ptr<Notification> m_notification;
-    dot::base::dbus::PendingCall m_localeCall;
-    dot::base::dbus::PendingCall m_formatsCall;
+    orbital::base::dbus::PendingCall m_localeCall;
+    orbital::base::dbus::PendingCall m_formatsCall;
 };
 
 #endif

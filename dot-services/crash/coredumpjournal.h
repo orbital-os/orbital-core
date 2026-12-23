@@ -34,5 +34,5 @@ private:
     std::function<void(const Coredump &dump)> m_coredump;
     sd_journal *m_journal = nullptr;
     int m_watch = 0;
-    dot::base::Timer m_timeout;
+    orbital::base::Timer m_timeout;
 };

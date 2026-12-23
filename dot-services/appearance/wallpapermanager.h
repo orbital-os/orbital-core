@@ -20,7 +20,7 @@
 class WallpaperManager
 {
 public:
-    explicit WallpaperManager(dot::base::Settings &settings);
+    explicit WallpaperManager(orbital::base::Settings &settings);
     ~WallpaperManager();
 
     WallpaperManager(const WallpaperManager &) = delete;
@@ -43,12 +43,12 @@ public:
     std::string backgroundColor() const;
     void setBackgroundColor(const std::string &color);
 
-    dot::base::Signal<std::string> wallpaperChanged;
-    dot::base::Signal<> userWallpapersChanged;
-    dot::base::Signal<> wallpaperFoldersChanged;
-    dot::base::Signal<std::string> wallpaperFolderImagesChanged;
-    dot::base::Signal<> backgroundTypeChanged;
-    dot::base::Signal<> backgroundColorChanged;
+    orbital::base::Signal<std::string> wallpaperChanged;
+    orbital::base::Signal<> userWallpapersChanged;
+    orbital::base::Signal<> wallpaperFoldersChanged;
+    orbital::base::Signal<std::string> wallpaperFolderImagesChanged;
+    orbital::base::Signal<> backgroundTypeChanged;
+    orbital::base::Signal<> backgroundColorChanged;
 
 private:
     template<typename T>
@@ -56,13 +56,13 @@ private:
     void syncWallpaperFolder(const std::string &folder);
     void onWallpaperFolderSynced(const std::string &folder, bool copied);
 
-    dot::base::Settings &m_settings;
+    orbital::base::Settings &m_settings;
 
     std::string m_wallpaperPath;
     std::vector<std::string> m_userWallpapers;
     std::vector<std::string> m_wallpaperFolders;
     // The copies being made, by folder.
-    std::map<std::string, dot::base::Job> m_syncingFolders;
+    std::map<std::string, orbital::base::Job> m_syncingFolders;
 
     int m_backgroundType = 0;
     std::string m_backgroundColor;

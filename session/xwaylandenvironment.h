@@ -19,9 +19,9 @@ public:
 
 private:
     void check();
-    dot::base::file::TemporaryDirectory m_directory;
-    dot::base::FileWatch m_watch;
-    dot::base::Timer m_timeout;
+    orbital::base::file::TemporaryDirectory m_directory;
+    orbital::base::FileWatch m_watch;
+    orbital::base::Timer m_timeout;
     bool m_waiting = false;
     bool m_available = false;
 };

@@ -14,9 +14,9 @@
 #include <tuple>
 #include <unistd.h>
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
-static const dot::base::LogCategory kLog("dot.privacy");
+static const orbital::base::LogCategory kLog("dot.privacy");
 
 static constexpr char kAction[] = "org.dot.privacy.switch-devices";
 static const char *const kCamera = "camera";
@@ -114,7 +114,7 @@ void PrivacyService::authorize(dbus::MethodCall &call, std::function<void()> app
 
     // No timeout: an administrator may take a while over the password.
     ++m_pendingAuthorizations;
-    dot::core::callDetached(
+    orbital::core::callDetached(
             m_bus, check,
             [this, request, apply](const dbus::Reply &reply) mutable {
                 --m_pendingAuthorizations;

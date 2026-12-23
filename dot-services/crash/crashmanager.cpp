@@ -15,9 +15,9 @@
 #include "base/i18n.h"
 #include "base/strings.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
-using dot::i18n::tr;
+using namespace orbital::base;
+using namespace orbital::base::strings;
+using orbital::i18n::tr;
 
 // What dot-session starts and restarts; dot-services cannot report itself.
 static const char *const s_sessionPrograms[] = {

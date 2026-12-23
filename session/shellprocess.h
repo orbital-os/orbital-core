@@ -34,6 +34,6 @@ public:
     std::function<void(int code, bool crashed)> onFinished;
 
 private:
-    dot::base::Process m_process;
+    orbital::base::Process m_process;
     std::string m_program;
 };

@@ -21,13 +21,13 @@ class NightLight : public ScheduledFeature
 public:
     // `displayService` names the compositor's display service; tests run one
     // of their own.
-    explicit NightLight(dot::base::Settings &settings,
+    explicit NightLight(orbital::base::Settings &settings,
                         Clock clock = ScheduleUtils::currentDateTime,
                         const std::string &displayService = "org.dot.DisplayConfig");
     ~NightLight() override;
 
     // org.dot.Services.NightLight at /org/dot/Services/NightLight.
-    bool publish(dot::base::dbus::Connection *bus);
+    bool publish(orbital::base::dbus::Connection *bus);
 
     // The strength, from 0 to 1.
     double temperature() const { return m_temperature; }
@@ -43,8 +43,8 @@ public:
     // Ends by itself when `caller`, a bus name, leaves the bus.
     void setPreview(bool preview, const std::string &caller = {});
 
-    dot::base::Signal<double> temperatureChanged;
-    dot::base::Signal<bool> availableChanged;
+    orbital::base::Signal<double> temperatureChanged;
+    orbital::base::Signal<bool> availableChanged;
 
 protected:
     void showEnabled(std::chrono::milliseconds duration) override;
@@ -54,11 +54,11 @@ private:
     void sendToCompositor(std::chrono::milliseconds duration);
     void updateAvailable();
 
-    dot::display::DisplayClient m_display;
-    dot::base::dbus::Connection *m_bus = nullptr;
-    dot::base::dbus::NameWatch m_previewWatch;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::display::DisplayClient m_display;
+    orbital::base::dbus::Connection *m_bus = nullptr;
+    orbital::base::dbus::NameWatch m_previewWatch;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     double m_temperature = 0.5;
     bool m_available = false;
     bool m_previewing = false;

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.22)
 project(power_policy_test LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 find_package(DotClients REQUIRED COMPONENTS display)
 find_package(GTest REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -17,7 +17,7 @@ add_executable(power_policy_test power_policy_test.cpp
     ${SERVICE_DIR}/power/displaypolicy.cpp)
 target_include_directories(power_policy_test PRIVATE ${SERVICE_DIR} ${SERVICE_DIR}/power
     ${CMAKE_CURRENT_SOURCE_DIR}/..)
-target_link_libraries(power_policy_test PRIVATE Dot::DisplayClient dot-idle-backend dot-core-common
-    Dot::ToolkitBase GTest::gtest_main)
+target_link_libraries(power_policy_test PRIVATE Orbital::DisplayClient dot-idle-backend dot-core-common
+    Orbital::ToolkitBase GTest::gtest_main)
 enable_testing()
 add_test(NAME power_policy_test COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:power_policy_test>)

@@ -32,8 +32,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-using namespace dot::base;
-namespace ui = dot::ui;
+using namespace orbital::base;
+namespace ui = orbital::ui;
 
 Application::Application()
     : m_session(dbus::Connection::session())

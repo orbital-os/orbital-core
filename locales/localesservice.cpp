@@ -18,10 +18,10 @@
 #include <tuple>
 #include <unistd.h>
 
-namespace dbus = dot::base::dbus;
-namespace strings = dot::base::strings;
+namespace dbus = orbital::base::dbus;
+namespace strings = orbital::base::strings;
 
-static const dot::base::LogCategory kLog("dot.locales");
+static const orbital::base::LogCategory kLog("dot.locales");
 
 static constexpr char kAction[] = "org.dot.locales.generate";
 
@@ -95,7 +95,7 @@ bool LocalesService::isSupported(const std::string &name) const
 {
     if (!isWellFormed(name))
         return false;
-    const std::optional<std::string> supported = dot::base::file::read(m_paths.supported);
+    const std::optional<std::string> supported = orbital::base::file::read(m_paths.supported);
     if (!supported)
         return false;
     bool listed = false;
@@ -122,7 +122,7 @@ bool LocalesService::isGenerated(const std::string &name) const
 
 bool LocalesService::enableInLocaleGen(const std::string &name) const
 {
-    const std::optional<std::string> contents = dot::base::file::read(m_paths.localeGen);
+    const std::optional<std::string> contents = orbital::base::file::read(m_paths.localeGen);
     if (!contents)
         return ::access(m_paths.localeGen.c_str(), F_OK) != 0;
 
@@ -189,7 +189,7 @@ void LocalesService::generate(dbus::MethodCall &call)
     check.append(subject, std::string(kAction), std::map<std::string, std::string>(), uint32_t(0), std::string());
 
     ++m_pendingAuthorizations;
-    dot::core::callDetached(
+    orbital::core::callDetached(
             m_bus, check,
             [this, request, names](const dbus::Reply &reply) mutable {
                 --m_pendingAuthorizations;
@@ -237,11 +237,11 @@ void LocalesService::runNext()
     }
     arguments.push_back(name);
 
-    m_localedef = std::make_unique<dot::base::Process>();
+    m_localedef = std::make_unique<orbital::base::Process>();
     // localedef exits non-zero for warnings it was told to ignore; what it
     // wrote decides.
     m_localedef->onFinished = [this, name](int, bool) {
-        dot::base::EventLoop::current()->post([this, name] {
+        orbital::base::EventLoop::current()->post([this, name] {
             m_localedef.reset();
             if (!isGenerated(name)) {
                 CF_WARNING(kLog) << "dot-locales: localedef did not generate" << name;

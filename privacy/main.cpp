@@ -15,12 +15,12 @@ int main(int argc, char *argv[])
     (void)argc;
     (void)argv;
 
-    dot::base::EventLoop loop;
-    static const dot::base::LogCategory log("dot.privacy");
+    orbital::base::EventLoop loop;
+    static const orbital::base::LogCategory log("dot.privacy");
 
     PrivacyService service(kStateDirectory);
 
-    dot::base::dbus::Connection *bus = dot::base::dbus::Connection::system(&loop);
+    orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
     if (!bus || !service.exportTo(bus) || !bus->requestName("org.dot.Privacy")) {
         CF_WARNING(log) << "dot-privacy: cannot register on the system bus";
         return 1;

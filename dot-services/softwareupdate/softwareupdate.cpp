@@ -11,10 +11,10 @@
 #include "base/i18n.h"
 #include "base/process.h"
 
-using namespace dot::base;
-using dot::i18n::tr;
-using dot::i18n::trn;
-using dot::update::Updates;
+using namespace orbital::base;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
+using orbital::update::Updates;
 
 static constexpr const char *kPath = "/org/dot/Services/SoftwareUpdate";
 static constexpr const char *kInterface = "org.dot.Services.SoftwareUpdate";
@@ -169,7 +169,7 @@ bool SoftwareUpdate::restartSuggested() const
 std::vector<std::tuple<std::string, std::string, std::string>> SoftwareUpdate::updateList() const
 {
     std::vector<std::tuple<std::string, std::string, std::string>> list;
-    for (const dot::update::Package &package : m_updates->packages())
+    for (const orbital::update::Package &package : m_updates->packages())
         list.emplace_back(package.name, package.version, package.summary);
     return list;
 }

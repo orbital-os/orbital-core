@@ -44,7 +44,7 @@ public:
         std::string customEnd;
     };
 
-    ScheduledFeature(const Keys &keys, dot::base::Settings &settings, Clock clock);
+    ScheduledFeature(const Keys &keys, orbital::base::Settings &settings, Clock clock);
     virtual ~ScheduledFeature();
 
     ScheduledFeature(const ScheduledFeature &) = delete;
@@ -82,12 +82,12 @@ public:
     void setCustomStart(int minutes);
     void setCustomEnd(int minutes);
 
-    dot::base::Signal<bool> enabledChanged;
-    dot::base::Signal<int> scheduleChanged;
-    dot::base::Signal<int> customStartChanged;
-    dot::base::Signal<int> customEndChanged;
-    dot::base::Signal<int> sunsetChanged;
-    dot::base::Signal<int> sunriseChanged;
+    orbital::base::Signal<bool> enabledChanged;
+    orbital::base::Signal<int> scheduleChanged;
+    orbital::base::Signal<int> customStartChanged;
+    orbital::base::Signal<int> customEndChanged;
+    orbital::base::Signal<int> sunsetChanged;
+    orbital::base::Signal<int> sunriseChanged;
 
 protected:
     // Shows a change of enabled() over `duration`: a second when the user or a
@@ -101,7 +101,7 @@ protected:
         m_settings.sync();
     }
 
-    dot::base::Settings &m_settings;
+    orbital::base::Settings &m_settings;
 
 private:
     // ScheduledFeature::RefreshReason.
@@ -118,7 +118,7 @@ private:
     std::string key(const std::string &name) const { return m_keys.group + '/' + name; }
 
     void onPrepareForSleep(bool sleeping);
-    void onTimeDateChanged(const dot::base::dbus::VariantMap &changed,
+    void onTimeDateChanged(const orbital::base::dbus::VariantMap &changed,
                            const std::vector<std::string> &invalidated);
     void refresh(Reason reason);
     // Applies the schedule once its next turn has come; until then a manual
@@ -132,7 +132,7 @@ private:
 
     const Keys m_keys;
     Clock m_clock;
-    dot::base::Timer m_timer;
+    orbital::base::Timer m_timer;
     ScheduleUtils::DateTime m_next;
     bool m_enabled = false;
     int m_schedule = Never;
@@ -142,8 +142,8 @@ private:
     int m_sunrise = 6 * 60;
     std::string m_zone;
     std::optional<ScheduleUtils::Coordinates> m_coordinates;
-    dot::base::dbus::Match m_prepareForSleep;
-    dot::base::dbus::Match m_timeDateChanged;
+    orbital::base::dbus::Match m_prepareForSleep;
+    orbital::base::dbus::Match m_timeDateChanged;
 };
 
 #endif // SCHEDULEDFEATURE_H

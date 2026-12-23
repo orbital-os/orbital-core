@@ -5,8 +5,8 @@
 
 #include "base/logging.h"
 
-inline const dot::base::LogCategory& sessionLog()
+inline const orbital::base::LogCategory& sessionLog()
 {
-    static const dot::base::LogCategory category("dot.session");
+    static const orbital::base::LogCategory category("dot.session");
     return category;
 }

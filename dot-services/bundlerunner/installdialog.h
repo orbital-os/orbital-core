@@ -10,7 +10,7 @@
 #include "base/signal.h"
 #include "dot/update/installer.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogWindow;
 }
 
@@ -51,10 +51,10 @@ private:
 
     std::string m_package;
     std::string m_fileName;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
     Content *m_content = nullptr;
     Page m_page = Page::Ask;
-    dot::update::Installer m_installer;
-    dot::base::Subscription m_changed;
-    dot::base::Subscription m_languageChanged;
+    orbital::update::Installer m_installer;
+    orbital::base::Subscription m_changed;
+    orbital::base::Subscription m_languageChanged;
 };

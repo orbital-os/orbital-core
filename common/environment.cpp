@@ -7,7 +7,7 @@
 
 extern char** environ;
 
-namespace dot::core {
+namespace orbital::core {
 
 Environment processEnvironment()
 {
@@ -30,4 +30,4 @@ std::vector<std::string> environmentEntries(const Environment& environment)
     return entries;
 }
 
-} // namespace dot::core
+} // namespace orbital::core

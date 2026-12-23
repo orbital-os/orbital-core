@@ -23,11 +23,11 @@ extern "C" {
 #include <libswscale/swscale.h>
 }
 
-using dot::base::Point;
-using dot::base::Rect;
-using dot::base::Size;
+using orbital::base::Point;
+using orbital::base::Rect;
+using orbital::base::Size;
 
-static const dot::base::LogCategory cfRecorder("dot.recorder");
+static const orbital::base::LogCategory cfRecorder("dot.recorder");
 
 static constexpr AVRational kVideoTimeBase {1, 90000};
 // H.264 levels and the GPU encoders stop around here.

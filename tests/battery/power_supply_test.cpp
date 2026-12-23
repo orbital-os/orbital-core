@@ -17,7 +17,7 @@
 #include "battery/powersupply.h"
 #include "support/wait.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 static const char devices[] = "/org/freedesktop/UPower/devices/";
 static const char deviceInterface[] = "org.freedesktop.UPower.Device";

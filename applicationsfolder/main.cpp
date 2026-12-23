@@ -12,12 +12,12 @@ int main(int argc, char *argv[])
     (void)argc;
     (void)argv;
 
-    dot::base::EventLoop loop;
-    static const dot::base::LogCategory log("dot.applicationsfolder");
+    orbital::base::EventLoop loop;
+    static const orbital::base::LogCategory log("dot.applicationsfolder");
 
     ApplicationsFolderService service;
 
-    dot::base::dbus::Connection *bus = dot::base::dbus::Connection::system(&loop);
+    orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
     if (!bus || !service.exportTo(bus) || !bus->requestName("org.dot.ApplicationsFolder")) {
         CF_WARNING(log) << "dot-applications-folder: cannot register on the system bus";
         return 1;

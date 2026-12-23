@@ -21,11 +21,11 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using namespace dot;
-using namespace dot::ui;
-namespace dbus = dot::base::dbus;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital;
+using namespace orbital::ui;
+namespace dbus = orbital::base::dbus;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 static constexpr double kWidth = 440;
 static constexpr double kMargin = 20;
@@ -652,7 +652,7 @@ void PermissionPrompt::show()
     m_window->show();
     m_window->activate();
 
-    m_languageChanged = dot::ui::Application::instance()->languageChanged.connect([this] {
+    m_languageChanged = orbital::ui::Application::instance()->languageChanged.connect([this] {
         retranslate();
     });
 }

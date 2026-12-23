@@ -15,8 +15,8 @@
 #include "log.h"
 
 using namespace std::chrono_literals;
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 namespace fs = std::filesystem;
 
 static const std::string BacklightDir = "/sys/class/backlight/";

@@ -13,8 +13,8 @@
 #include "base/process.h"
 #include "base/strings.h"
 
-using namespace dot::base;
-using namespace dot::base::strings;
+using namespace orbital::base;
+using namespace orbital::base::strings;
 
 static std::string s_helperPath = "/usr/lib/polkit-1/polkit-agent-helper-1";
 static std::string s_helperSocketPath = "/run/polkit/agent-helper.socket";

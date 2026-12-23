@@ -20,8 +20,8 @@ class PowerSupply
 {
 public:
     // UPower on `system`; the batteries, taken together, are published on `session`.
-    PowerSupply(dot::base::dbus::Connection *system, dot::base::dbus::Connection *session,
-                dot::base::Settings &settings);
+    PowerSupply(orbital::base::dbus::Connection *system, orbital::base::dbus::Connection *session,
+                orbital::base::Settings &settings);
     ~PowerSupply();
 
     PowerSupply(const PowerSupply &) = delete;
@@ -31,26 +31,26 @@ public:
     bool hasLid() const { return m_hasLid; }
     bool lidClosed() const { return m_lidClosed; }
 
-    dot::base::Signal<> powerSourceChanged;
-    dot::base::Signal<> lidPresenceChanged;
-    dot::base::Signal<> lidChanged;
+    orbital::base::Signal<> powerSourceChanged;
+    orbital::base::Signal<> lidPresenceChanged;
+    orbital::base::Signal<> lidChanged;
 
 private:
     void load();
-    void readFlags(const dot::base::dbus::VariantMap &values);
+    void readFlags(const orbital::base::dbus::VariantMap &values);
     bool isBattery(const std::string &path) const;
     void addBattery(const std::string &path);
     void removeBattery(const std::string &path);
     void publishBatteries();
 
-    dot::base::dbus::Connection *m_system;
-    dot::base::dbus::Connection *m_session;
-    dot::base::Settings &m_settings;
-    dot::base::dbus::Proxy m_upower;
-    dot::base::dbus::PendingCall m_activation;
-    dot::base::dbus::NameWatch m_upowerWatch;
+    orbital::base::dbus::Connection *m_system;
+    orbital::base::dbus::Connection *m_session;
+    orbital::base::Settings &m_settings;
+    orbital::base::dbus::Proxy m_upower;
+    orbital::base::dbus::PendingCall m_activation;
+    orbital::base::dbus::NameWatch m_upowerWatch;
     std::string m_upowerOwner;
-    std::vector<dot::base::dbus::Match> m_matches;
+    std::vector<orbital::base::dbus::Match> m_matches;
     // The UPower device paths of the batteries that power the computer.
     std::set<std::string> m_batteries;
     std::unique_ptr<Battery> m_published;

@@ -13,14 +13,14 @@
 
 #include <wayland-client.h>
 
-using dot::base::Rect;
-using dot::base::RectF;
-using dot::base::Size;
+using orbital::base::Rect;
+using orbital::base::RectF;
+using orbital::base::Size;
 
 // Buffer ids travel to the encoder with the session they belong to.
 static constexpr int kSessionStride = 1 << 16;
 
-Recorder::Recorder(const Options &options, dot::base::EventLoop &loop)
+Recorder::Recorder(const Options &options, orbital::base::EventLoop &loop)
     : m_options(options)
     , m_loop(loop)
 {

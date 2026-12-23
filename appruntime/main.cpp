@@ -10,7 +10,7 @@
 
 #include <cstring>
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
 static constexpr char kService[] = "org.dot.AppRuntime";
 static constexpr char kPath[] = "/AppRuntime";
@@ -53,8 +53,8 @@ int main(int argc, char *argv[])
     (void)argc;
     (void)argv;
 
-    dot::base::EventLoop loop;
-    static const dot::base::LogCategory log("dot.appruntime");
+    orbital::base::EventLoop loop;
+    static const orbital::base::LogCategory log("dot.appruntime");
 
     dbus::Connection *bus = dbus::Connection::session(&loop);
     if (!bus) {
@@ -67,7 +67,7 @@ int main(int argc, char *argv[])
         dbus::Message call = bus->newMethodCall("org.dot.Services", "/org/dot/Services/BundleRunner",
                                                 "org.dot.Services.BundleRunner", "offer");
         call.append(path, activationToken);
-        dot::core::callDetached(bus, call, [path](const dbus::Reply &reply) {
+        orbital::core::callDetached(bus, call, [path](const dbus::Reply &reply) {
             if (reply.isError())
                 CF_WARNING(log) << "Cannot offer a program to run" << path << reply.error().message;
         });

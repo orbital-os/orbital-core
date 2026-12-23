@@ -20,7 +20,7 @@
 
 #include <vector>
 
-static const dot::base::LogCategory kLog("dot.privacy");
+static const orbital::base::LogCategory kLog("dot.privacy");
 
 static std::vector<snd_ctl_elem_id> captureSwitches(int fd)
 {
@@ -71,7 +71,7 @@ CaptureSwitches::~CaptureSwitches()
         ::close(fd);
 
     if (m_watch)
-        dot::base::EventLoop::current()->unwatch(m_watch);
+        orbital::base::EventLoop::current()->unwatch(m_watch);
 
     if (m_inotify >= 0)
         ::close(m_inotify);
@@ -98,7 +98,7 @@ void CaptureSwitches::setLocked(bool locked)
     if (m_inotify < 0) {
         m_inotify = ::inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
         if (m_inotify >= 0 && ::inotify_add_watch(m_inotify, m_deviceDirectory.c_str(), IN_CREATE | IN_DELETE) >= 0) {
-            m_watch = dot::base::EventLoop::current()->watch(m_inotify, EPOLLIN, [this](uint32_t) {
+            m_watch = orbital::base::EventLoop::current()->watch(m_inotify, EPOLLIN, [this](uint32_t) {
                 readEvents();
             });
         } else {

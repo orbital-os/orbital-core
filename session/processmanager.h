@@ -67,7 +67,7 @@ private:
     void startCoreProcess(const std::string& program, const std::vector<std::string>& arguments = {});
     void stopRestarts();
     void stopShellAndDaemons();
-    void stopProcesses(std::map<std::string, std::unique_ptr<dot::base::Process>>& processes);
+    void stopProcesses(std::map<std::string, std::unique_ptr<orbital::base::Process>>& processes);
 
 private:
     std::unique_ptr<XwaylandEnvironment> m_xwaylandEnvironment;
@@ -75,15 +75,15 @@ private:
     std::unique_ptr<ShellConnection> m_shellConnection;
     std::unique_ptr<ShellProcess> m_shellProcess;
     std::unique_ptr<RestartPolicy> m_shellRestart;
-    dot::base::dbus::NameWatch m_servicesWatch;
-    dot::base::Timer m_servicesTimeout;
-    dot::base::dbus::PendingCall m_quitAllCall;
-    dot::base::dbus::PendingCall m_applicationsCall;
-    dot::base::Timer m_applicationsPoll;
+    orbital::base::dbus::NameWatch m_servicesWatch;
+    orbital::base::Timer m_servicesTimeout;
+    orbital::base::dbus::PendingCall m_quitAllCall;
+    orbital::base::dbus::PendingCall m_applicationsCall;
+    orbital::base::Timer m_applicationsPoll;
     std::chrono::steady_clock::time_point m_applicationsDeadline;
-    dot::base::Subscription m_registryChanged;
-    dot::base::Timer m_autostartTimer;
-    dot::base::Timer m_exitTimer;
+    orbital::base::Subscription m_registryChanged;
+    orbital::base::Timer m_autostartTimer;
+    orbital::base::Timer m_exitTimer;
     std::vector<std::unique_ptr<Publisher>> m_publishers;
     bool m_started = false;
     bool m_compositorReady = false;
@@ -92,7 +92,7 @@ private:
     bool m_ending = false;
     std::string m_waylandSocket;
     std::string m_controlSocket;
-    std::map<std::string, std::unique_ptr<dot::base::Process>> m_coreProcesses;
+    std::map<std::string, std::unique_ptr<orbital::base::Process>> m_coreProcesses;
     std::map<std::string, std::unique_ptr<RestartPolicy>> m_restartPolicies;
 };
 

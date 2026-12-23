@@ -15,7 +15,7 @@
 
 #include "ext-idle-notify-v1-server-protocol.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 using namespace std::chrono_literals;
 
 namespace {

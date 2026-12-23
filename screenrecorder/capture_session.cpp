@@ -24,9 +24,9 @@
 #include "ext-image-copy-capture-v1-client-protocol.h"
 #include "linux-dmabuf-v1-client-protocol.h"
 
-using dot::base::Size;
+using orbital::base::Size;
 
-static const dot::base::LogCategory cfCapture("dot.capture", dot::base::LogLevel::Warning);
+static const orbital::base::LogCategory cfCapture("dot.capture", orbital::base::LogLevel::Warning);
 
 // The DRM node with this st_rdev, which is how the compositor names its device.
 static std::string nodeFor(dev_t device)

@@ -40,7 +40,7 @@ protected:
 
     std::string path(const std::string &name) const { return m_root.path() + '/' + name; }
 
-    dot::base::file::TemporaryDirectory m_root {fs::temp_directory_path().string()};
+    orbital::base::file::TemporaryDirectory m_root {fs::temp_directory_path().string()};
 };
 
 TEST_F(ChromiumSwitchesTest, switchFollowsTheProgram)

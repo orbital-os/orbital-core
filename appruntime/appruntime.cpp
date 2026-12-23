@@ -21,8 +21,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace base = dot::base;
-namespace strings = dot::base::strings;
+namespace base = orbital::base;
+namespace strings = orbital::base::strings;
 using namespace std::chrono_literals;
 
 static const base::LogCategory kLog("dot.appruntime");
@@ -40,11 +40,11 @@ AppRuntime::AppRuntime()
     };
 }
 
-dot::core::Environment AppRuntime::applicationEnvironment()
+orbital::core::Environment AppRuntime::applicationEnvironment()
 {
-    dot::core::Environment environment = dot::core::processEnvironment();
-    dot::core::language::apply(environment);
-    dot::core::proxy::apply(environment);
+    orbital::core::Environment environment = orbital::core::processEnvironment();
+    orbital::core::language::apply(environment);
+    orbital::core::proxy::apply(environment);
     environment.erase("XDG_ACTIVATION_TOKEN");
     return environment;
 }
@@ -122,12 +122,12 @@ uint32_t AppRuntime::launchCommand(const std::string &appId, const std::vector<s
 uint32_t AppRuntime::startProcess(const std::string &appId, const std::vector<std::string> &command,
                                   const std::string &workingDirectory, const std::string &activationToken)
 {
-    dot::core::Environment environment = applicationEnvironment();
+    orbital::core::Environment environment = applicationEnvironment();
     const std::vector<std::string> arguments = withChromiumSwitches(command);
     if (!activationToken.empty())
         environment["XDG_ACTIVATION_TOKEN"] = activationToken;
 
-    const pid_t started = dot::core::startDetached(arguments, workingDirectory, environment);
+    const pid_t started = orbital::core::startDetached(arguments, workingDirectory, environment);
     if (started <= 0) {
         CF_WARNING(kLog) << "AppRuntime: failed to start" << strings::join(arguments, " ");
         return 0;

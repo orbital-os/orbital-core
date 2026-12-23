@@ -25,8 +25,8 @@ private:
     void publish();
 
     std::unique_ptr<WaylandClipboard> m_waylandClipboard;
-    dot::base::Timer m_publishTimer;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::base::Timer m_publishTimer;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };
 
 #endif // CLIPBOARD_H

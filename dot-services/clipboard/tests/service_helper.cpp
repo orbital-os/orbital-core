@@ -8,9 +8,9 @@
 // Keeps the clipboard for 15 seconds, for checks by hand.
 int main()
 {
-    dot::base::EventLoop loop;
+    orbital::base::EventLoop loop;
     Clipboard clipboard;
-    dot::base::Timer quit;
+    orbital::base::Timer quit;
     quit.setSingleShot(true);
     quit.onTimeout = [&loop] {
         loop.quit();

@@ -18,8 +18,8 @@ class PowerManager
 {
 public:
     PowerManager(PowerSupply *powerSupply, BrightnessManager *brightness, WaylandIdle *idle,
-                 dot::base::Settings &settings, dot::base::dbus::Connection *session,
-                 dot::base::dbus::Connection *system);
+                 orbital::base::Settings &settings, orbital::base::dbus::Connection *session,
+                 orbital::base::dbus::Connection *system);
     ~PowerManager();
 
     PowerManager(const PowerManager &) = delete;
@@ -41,12 +41,12 @@ private:
     template<typename T>
     void writePowerSetting(const std::string &key, const T &value);
 
-    dot::base::Settings &m_settings;
-    dot::base::dbus::Connection *m_session;
+    orbital::base::Settings &m_settings;
+    orbital::base::dbus::Connection *m_session;
     PowerSupply *m_powerSupply;
     std::unique_ptr<DisplayPolicy> m_displayPolicy;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 
     int m_batteryScreenOff = 300;
     int m_acScreenOff = 1200;

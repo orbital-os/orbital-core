@@ -10,10 +10,10 @@
 
 #include "base/i18n.h"
 
-using namespace dot::base;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trNoop;
+using namespace orbital::base;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trNoop;
 
 static constexpr auto s_lastChargedPercentKey = "Battery/LastChargedPercent";
 static constexpr auto s_lastChargedSecsKey = "Battery/LastChargedSecs";

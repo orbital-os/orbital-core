@@ -5,9 +5,9 @@
 
 namespace services {
 
-const dot::base::LogCategory &log()
+const orbital::base::LogCategory &log()
 {
-    static const dot::base::LogCategory category("dot.services");
+    static const orbital::base::LogCategory category("dot.services");
     return category;
 }
 

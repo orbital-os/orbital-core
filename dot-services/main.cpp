@@ -8,9 +8,9 @@
 
 int main(int argc, char *argv[])
 {
-    dot::ui::Application app(argc, argv);
+    orbital::ui::Application app(argc, argv);
     app.setApplicationId("dot-services");
-    dot::i18n::setDomain("dot-core");
+    orbital::i18n::setDomain("dot-core");
     Application services;
     return app.run();
 }
