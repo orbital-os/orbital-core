@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Dot (Wayland)
-Comment=Dot desktop session
+Name=Orbital OS (Wayland)
+Comment=Orbital OS desktop session
 Exec=/usr/bin/dot-wayland-session
 TryExec=/usr/bin/dot-compositor
 Type=Application
-DesktopNames=Dot;
+DesktopNames=Orbital OS;
 X-GDM-SessionRegisters=true
