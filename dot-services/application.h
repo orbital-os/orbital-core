@@ -28,7 +28,7 @@ namespace orbital::base::dbus {
 class Connection;
 }
 
-// The session's services, on the session bus as org.dot.Services.
+// The session's services, on the session bus as org.orbital.Services.
 class Application
 {
 public:

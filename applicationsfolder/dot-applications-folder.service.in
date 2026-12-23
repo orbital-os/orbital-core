@@ -3,7 +3,7 @@ Description=Dot shared Applications folder
 
 [Service]
 Type=dbus
-BusName=org.dot.ApplicationsFolder
+BusName=org.orbital.ApplicationsFolder
 ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-applications-folder
 NoNewPrivileges=yes
 PrivateTmp=yes

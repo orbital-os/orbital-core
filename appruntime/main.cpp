@@ -12,7 +12,7 @@
 
 namespace dbus = orbital::base::dbus;
 
-static constexpr char kService[] = "org.dot.AppRuntime";
+static constexpr char kService[] = "org.orbital.AppRuntime";
 static constexpr char kPath[] = "/AppRuntime";
 
 // launchApplication and launchCommand also come without an activation token,
@@ -64,8 +64,8 @@ int main(int argc, char *argv[])
 
     AppRuntime runtime;
     runtime.offerBundleRunner = [bus](const std::string &path, const std::string &activationToken) {
-        dbus::Message call = bus->newMethodCall("org.dot.Services", "/org/dot/Services/BundleRunner",
-                                                "org.dot.Services.BundleRunner", "offer");
+        dbus::Message call = bus->newMethodCall("org.orbital.Services", "/org/orbital/Services/BundleRunner",
+                                                "org.orbital.Services.BundleRunner", "offer");
         call.append(path, activationToken);
         orbital::core::callDetached(bus, call, [path](const dbus::Reply &reply) {
             if (reply.isError())

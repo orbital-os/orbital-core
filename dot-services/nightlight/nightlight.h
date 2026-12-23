@@ -23,10 +23,10 @@ public:
     // of their own.
     explicit NightLight(orbital::base::Settings &settings,
                         Clock clock = ScheduleUtils::currentDateTime,
-                        const std::string &displayService = "org.dot.DisplayConfig");
+                        const std::string &displayService = "org.orbital.DisplayConfig");
     ~NightLight() override;
 
-    // org.dot.Services.NightLight at /org/dot/Services/NightLight.
+    // org.orbital.Services.NightLight at /org/orbital/Services/NightLight.
     bool publish(orbital::base::dbus::Connection *bus);
 
     // The strength, from 0 to 1.

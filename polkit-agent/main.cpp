@@ -13,7 +13,7 @@ int main(int argc, char *argv[])
 
     PolKitAgentListener listener(orbital::base::dbus::Connection::system());
 
-    if (!listener.registerAgent("/org/dot/PolicyKit1/AuthenticationAgent"))
+    if (!listener.registerAgent("/org/orbital/PolicyKit1/AuthenticationAgent"))
         return -1;
 
     return app.run();

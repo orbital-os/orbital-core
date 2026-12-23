@@ -32,7 +32,7 @@ public:
     explicit ApplicationsFolderService(Paths paths, std::chrono::milliseconds idleTimeout = std::chrono::seconds(60));
     ~ApplicationsFolderService();
 
-    // Exports org.dot.ApplicationsFolder at /org/dot/ApplicationsFolder;
+    // Exports org.orbital.ApplicationsFolder at /org/orbital/ApplicationsFolder;
     // false when the object cannot be added.
     bool exportTo(orbital::base::dbus::Connection *bus);
 

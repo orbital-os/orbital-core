@@ -17,13 +17,13 @@ target_link_libraries(${TARGET}
     dot-core-common
 )
 
-configure_file(org.dot.Privacy.service.in org.dot.Privacy.service @ONLY)
+configure_file(org.orbital.Privacy.service.in org.orbital.Privacy.service @ONLY)
 configure_file(dot-privacy.service.in dot-privacy.service @ONLY)
 
 install(TARGETS ${TARGET} DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
-install(FILES org.dot.Privacy.conf DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system.d)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.dot.Privacy.service
+install(FILES org.orbital.Privacy.conf DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system.d)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.orbital.Privacy.service
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system-services)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-privacy.service DESTINATION lib/systemd/system)
-install(FILES org.dot.privacy.policy DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/polkit-1/actions)
+install(FILES org.orbital.privacy.policy DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/polkit-1/actions)
 install(FILES 60-dot-privacy.rules DESTINATION lib/udev/rules.d)

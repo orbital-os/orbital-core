@@ -29,7 +29,7 @@ public:
     // Without `idle`, as in tests, the caller reports idleness itself.
     DisplayPolicy(WaylandIdle *idle, BrightnessManager *brightness,
                   orbital::base::dbus::Connection *session, orbital::base::dbus::Connection *system,
-                  const std::string &displayService = "org.dot.DisplayConfig");
+                  const std::string &displayService = "org.orbital.DisplayConfig");
     ~DisplayPolicy();
 
     DisplayPolicy(const DisplayPolicy &) = delete;

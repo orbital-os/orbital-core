@@ -6,7 +6,7 @@
   <vendor>Orbital</vendor>
   <vendor_url>https://github.com/dot-linux/dot-core</vendor_url>
 
-  <action id="org.dot.privacy.switch-devices">
+  <action id="org.orbital.privacy.switch-devices">
     <description>Turn the camera or microphone on or off</description>
     <message>Authentication is required to turn the camera or microphone on or off</message>
     <defaults>

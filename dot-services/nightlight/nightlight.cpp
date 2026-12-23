@@ -43,8 +43,8 @@ bool NightLight::publish(dbus::Connection *bus)
     if (!bus)
         return false;
     m_bus = bus;
-    m_object = std::make_unique<dbus::Object>(bus, "/org/dot/Services/NightLight",
-                                              "org.dot.Services.NightLight");
+    m_object = std::make_unique<dbus::Object>(bus, "/org/orbital/Services/NightLight",
+                                              "org.orbital.Services.NightLight");
     dbus::Object &object = *m_object;
     object.addProperty("enabled", [this] { return enabled(); });
     object.addProperty("temperature", [this] { return m_temperature; });

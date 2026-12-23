@@ -160,14 +160,14 @@ void Application::exportSession()
     if (!bus)
         return;
 
-    m_sessionObject = std::make_unique<dbus::Object>(bus, "/Session", "org.dot.Session");
+    m_sessionObject = std::make_unique<dbus::Object>(bus, "/Session", "org.orbital.Session");
     m_sessionObject->addMethod("logout", [this] { logout(); });
     m_sessionObject->addMethod("reboot", [this] { reboot(); });
     m_sessionObject->addMethod("powerOff", [this] { powerOff(); });
     m_sessionObject->addMethod("suspend", [this] { return suspend(); }, {{}, {"result"}});
     m_sessionObject->addMethod("startDesktopProcess", [this] { startDesktopProcess(); });
     m_sessionObject->publish();
-    bus->requestName("org.dot.Session");
+    bus->requestName("org.orbital.Session");
     m_language = std::make_unique<base::SessionLanguage>(bus);
 }
 

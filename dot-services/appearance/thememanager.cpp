@@ -95,8 +95,8 @@ bool ThemeManager::publish()
 {
     if (!m_session)
         return false;
-    m_object = std::make_unique<dbus::Object>(m_session, "/org/dot/Services/Appearance",
-                                              "org.dot.Services.Appearance");
+    m_object = std::make_unique<dbus::Object>(m_session, "/org/orbital/Services/Appearance",
+                                              "org.orbital.Services.Appearance");
     dbus::Object &o = *m_object;
     o.addMethod("setDarkMode", [this](bool value) { setDarkMode(value); }, {{"darkMode"}, {}});
     o.addMethod("setDarkModeSchedule", [this](int32_t value) { setDarkModeSchedule(value); }, {{"schedule"}, {}});

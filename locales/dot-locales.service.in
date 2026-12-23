@@ -3,7 +3,7 @@ Description=Dot locale generation
 
 [Service]
 Type=dbus
-BusName=org.dot.Locales
+BusName=org.orbital.Locales
 ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-locales
 NoNewPrivileges=yes
 PrivateTmp=yes

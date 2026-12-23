@@ -30,7 +30,7 @@ public:
     void setCameraEnabled(bool enabled);
     void setMicrophoneEnabled(bool enabled);
 
-    // Exports org.dot.Privacy at /org/dot/Privacy on the bus; false
+    // Exports org.orbital.Privacy at /org/orbital/Privacy on the bus; false
     // when the object cannot be added.
     bool exportTo(orbital::base::dbus::Connection *bus);
 

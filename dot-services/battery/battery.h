@@ -18,7 +18,7 @@
 class Battery
 {
 public:
-    // The chargeState values of org.dot.Services.Battery.
+    // The chargeState values of org.orbital.Services.Battery.
     enum ChargeState { NoCharge, Charging, Discharging, FullyCharged };
 
     Battery(orbital::base::dbus::Connection *system, orbital::base::Settings &settings);
@@ -27,7 +27,7 @@ public:
     Battery(const Battery &) = delete;
     Battery &operator=(const Battery &) = delete;
 
-    // org.dot.Services.Battery at /org/dot/Services/Battery.
+    // org.orbital.Services.Battery at /org/orbital/Services/Battery.
     bool publish(orbital::base::dbus::Connection *session);
 
     // The UPower device paths of the batteries summed up.

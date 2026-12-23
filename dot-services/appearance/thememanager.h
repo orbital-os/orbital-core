@@ -32,7 +32,7 @@ public:
     ThemeManager(const ThemeManager &) = delete;
     ThemeManager &operator=(const ThemeManager &) = delete;
 
-    // org.dot.Services.Appearance at /org/dot/Services/Appearance.
+    // org.orbital.Services.Appearance at /org/orbital/Services/Appearance.
     bool publish();
 
     bool isDarkMode();

@@ -177,8 +177,8 @@ bool Battery::publish(dbus::Connection *session)
     if (!session)
         return false;
 
-    auto object = std::make_unique<dbus::Object>(session, "/org/dot/Services/Battery",
-                                                 "org.dot.Services.Battery");
+    auto object = std::make_unique<dbus::Object>(session, "/org/orbital/Services/Battery",
+                                                 "org.orbital.Services.Battery");
     object->addMethod("refresh", [this] { m_device.send("Refresh"); });
     object->addProperty("chargeState", [this] { return int32_t(m_reading.chargeState()); });
     object->addProperty("chargePercent", [this] { return int32_t(m_reading.percent); });

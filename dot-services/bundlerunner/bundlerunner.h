@@ -11,7 +11,7 @@
 
 class InstallDialog;
 
-// org.dot.Services.BundleRunner: offers to install the program that runs
+// org.orbital.Services.BundleRunner: offers to install the program that runs
 // application bundles, then opens the bundle.
 class BundleRunner
 {

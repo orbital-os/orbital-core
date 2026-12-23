@@ -54,8 +54,8 @@ Application::Application()
     };
     if (m_system) {
         m_language->updateLoginLanguage = [this](const std::map<std::string, std::string> &variables) {
-            const dbus::Proxy manager(m_system, "org.dot.DisplayManager",
-                                      "/org/dot/DisplayManager", "org.dot.DisplayManager");
+            const dbus::Proxy manager(m_system, "org.orbital.DisplayManager",
+                                      "/org/orbital/DisplayManager", "org.orbital.DisplayManager");
             const auto done = [](const dbus::Reply &reply) {
                 if (reply.isError() && reply.error().name != "org.freedesktop.DBus.Error.ServiceUnknown")
                     CF_WARNING(services::log()) << "Cannot hand the language to the login screen:"
@@ -65,7 +65,7 @@ Application::Application()
         };
     }
     m_language->generateLocale = [this](const std::string &locale, std::function<void(bool)> done) {
-        dbus::Proxy locales(m_system, "org.dot.Locales", "/org/dot/Locales", "org.dot.Locales");
+        dbus::Proxy locales(m_system, "org.orbital.Locales", "/org/orbital/Locales", "org.orbital.Locales");
         // Generating takes a second or two per locale.
         locales.setTimeout(std::chrono::minutes(2));
         return locales.callAsync(
@@ -109,8 +109,8 @@ Application::Application()
     published(m_softwareUpdate->publish(), "SoftwareUpdate");
     published(m_bundleRunner->publish(), "BundleRunner");
 
-    if (!m_session || !m_session->requestName("org.dot.Services"))
-        CF_WARNING(services::log()) << "Cannot own org.dot.Services";
+    if (!m_session || !m_session->requestName("org.orbital.Services"))
+        CF_WARNING(services::log()) << "Cannot own org.orbital.Services";
 }
 
 Application::~Application()

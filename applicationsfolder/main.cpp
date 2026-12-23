@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
     ApplicationsFolderService service;
 
     orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
-    if (!bus || !service.exportTo(bus) || !bus->requestName("org.dot.ApplicationsFolder")) {
+    if (!bus || !service.exportTo(bus) || !bus->requestName("org.orbital.ApplicationsFolder")) {
         CF_WARNING(log) << "dot-applications-folder: cannot register on the system bus";
         return 1;
     }

@@ -25,7 +25,7 @@ public:
     PowerManager(const PowerManager &) = delete;
     PowerManager &operator=(const PowerManager &) = delete;
 
-    // org.dot.Services.Power at /org/dot/Services/Power.
+    // org.orbital.Services.Power at /org/orbital/Services/Power.
     bool publish();
 
     void setBatteryScreenOff(int timeout);

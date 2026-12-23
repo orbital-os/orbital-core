@@ -36,7 +36,7 @@ public:
     explicit LocalesService(Paths paths, std::chrono::milliseconds idleTimeout = std::chrono::seconds(60));
     ~LocalesService();
 
-    // Exports org.dot.Locales at /org/dot/Locales on the bus; false
+    // Exports org.orbital.Locales at /org/orbital/Locales on the bus; false
     // when the object cannot be added.
     bool exportTo(orbital::base::dbus::Connection *bus);
 

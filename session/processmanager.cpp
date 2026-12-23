@@ -212,7 +212,7 @@ void ProcessManager::startAfterCompositorReady()
 
     // Application autostart waits for the existing external services daemon.
     if (dbus::Connection *bus = dbus::Connection::session()) {
-        m_servicesWatch = bus->watchName("org.dot.Services", [this](const std::string &owner) {
+        m_servicesWatch = bus->watchName("org.orbital.Services", [this](const std::string &owner) {
             if (owner.empty())
                 return;
             m_servicesWatch = {};
@@ -267,8 +267,8 @@ void ProcessManager::endAfterApplications(Ending ending, std::function<bool()> t
         m_ending = then();
         return;
     }
-    const dbus::Message quitAll = bus->newMethodCall("org.dot.Applications1", "/org/dot/Applications1",
-                                                     "org.dot.Applications1", "QuitAll");
+    const dbus::Message quitAll = bus->newMethodCall("org.orbital.Applications1", "/org/orbital/Applications1",
+                                                     "org.orbital.Applications1", "QuitAll");
     // No timeout: the user may take as long as they like over an unsaved document.
     m_quitAllCall = bus->callAsync(
             quitAll,
@@ -351,8 +351,8 @@ void ProcessManager::leave()
     bool switched = false;
     if (dbus::Connection *system = dbus::Connection::system()) {
         const dbus::Message switchToGreeter =
-                system->newMethodCall("org.dot.DisplayManager", "/org/dot/DisplayManager",
-                                      "org.dot.DisplayManager", "SwitchToGreeter");
+                system->newMethodCall("org.orbital.DisplayManager", "/org/orbital/DisplayManager",
+                                      "org.orbital.DisplayManager", "SwitchToGreeter");
         const dbus::Reply reply = system->call(switchToGreeter, 15s);
         switched = !reply.isError();
         if (reply.isError() && reply.error().name != "org.freedesktop.DBus.Error.ServiceUnknown")

@@ -16,8 +16,8 @@ using orbital::i18n::tr;
 using orbital::i18n::trn;
 using orbital::update::Updates;
 
-static constexpr const char *kPath = "/org/dot/Services/SoftwareUpdate";
-static constexpr const char *kInterface = "org.dot.Services.SoftwareUpdate";
+static constexpr const char *kPath = "/org/orbital/Services/SoftwareUpdate";
+static constexpr const char *kInterface = "org.orbital.Services.SoftwareUpdate";
 static constexpr const char *kLastCheckKey = "SoftwareUpdate/LastCheck";
 static constexpr const char *kRestartBootKey = "SoftwareUpdate/RestartBoot";
 static constexpr int64_t kCheckAge = 24 * 60 * 60;
@@ -78,7 +78,7 @@ bool SoftwareUpdate::publish()
     m_object->addMethod("restart", [this] {
         // The session quits the applications before it restarts, and stays
         // if one of them keeps it.
-        dbus::Proxy sessionManager(m_session, "org.dot.Session", "/Session", "org.dot.Session");
+        dbus::Proxy sessionManager(m_session, "org.orbital.Session", "/Session", "org.orbital.Session");
         sessionManager.send("reboot");
     });
     return m_object->publish();

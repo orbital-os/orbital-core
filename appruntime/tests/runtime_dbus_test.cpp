@@ -20,7 +20,7 @@
 
 using namespace orbital::base;
 
-static constexpr char kService[] = "org.dot.AppRuntime";
+static constexpr char kService[] = "org.orbital.AppRuntime";
 static constexpr char kPath[] = "/AppRuntime";
 
 // (ssssssouso): a unit as systemd's manager lists it.
@@ -218,7 +218,7 @@ TEST_F(RuntimeTest, refusesWhatItCannotStart)
 TEST_F(BundleRuntimeTest, offersTheBundleRunner)
 {
     std::vector<std::pair<std::string, std::string>> offers;
-    dbus::Object offer(bus.get(), "/org/dot/Services/BundleRunner", "org.dot.Services.BundleRunner");
+    dbus::Object offer(bus.get(), "/org/orbital/Services/BundleRunner", "org.orbital.Services.BundleRunner");
     offer.addMethod(
             "offer",
             [&offers](std::string path, std::string activationToken) {
@@ -227,7 +227,7 @@ TEST_F(BundleRuntimeTest, offersTheBundleRunner)
             },
             dbus::ArgumentNames {{"path", "activationToken"}, {"offered"}});
     ASSERT_TRUE(offer.publish());
-    ASSERT_TRUE(bus->requestName("org.dot.Services", dbus::Connection::DoNotQueue));
+    ASSERT_TRUE(bus->requestName("org.orbital.Services", dbus::Connection::DoNotQueue));
 
     const std::string bundle = folder + "/Sample.app";
     writeBundle(bundle);

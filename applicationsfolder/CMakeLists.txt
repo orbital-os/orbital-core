@@ -13,12 +13,12 @@ target_link_libraries(${TARGET}
     dot-core-common
 )
 
-configure_file(org.dot.ApplicationsFolder.service.in org.dot.ApplicationsFolder.service @ONLY)
+configure_file(org.orbital.ApplicationsFolder.service.in org.orbital.ApplicationsFolder.service @ONLY)
 configure_file(dot-applications-folder.service.in dot-applications-folder.service @ONLY)
 
 install(TARGETS ${TARGET} DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
-install(FILES org.dot.ApplicationsFolder.conf DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system.d)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.dot.ApplicationsFolder.service
+install(FILES org.orbital.ApplicationsFolder.conf DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system.d)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.orbital.ApplicationsFolder.service
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system-services)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-applications-folder.service DESTINATION lib/systemd/system)
-install(FILES org.dot.applications-folder.policy DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/polkit-1/actions)
+install(FILES org.orbital.applications-folder.policy DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/polkit-1/actions)

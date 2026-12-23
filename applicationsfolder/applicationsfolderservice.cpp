@@ -26,10 +26,10 @@ namespace dbus = orbital::base::dbus;
 
 static const orbital::base::LogCategory kLog("dot.applicationsfolder");
 
-static constexpr char kAction[] = "org.dot.applications-folder.change";
+static constexpr char kAction[] = "org.orbital.applications-folder.change";
 static constexpr char kStagingPrefix[] = ".dot-staging-";
 static constexpr char kPublishingPrefix[] = ".dot-publishing-";
-static constexpr char kFailed[] = "org.dot.ApplicationsFolder.Error.Failed";
+static constexpr char kFailed[] = "org.orbital.ApplicationsFolder.Error.Failed";
 
 // polkit's Subject: a kind and its details.
 using PolkitSubject = std::tuple<std::string, dbus::VariantMap>;
@@ -175,7 +175,7 @@ ApplicationsFolderService::~ApplicationsFolderService() = default;
 bool ApplicationsFolderService::exportTo(dbus::Connection *bus)
 {
     m_bus = bus;
-    m_object = std::make_unique<dbus::Object>(bus, "/org/dot/ApplicationsFolder", "org.dot.ApplicationsFolder");
+    m_object = std::make_unique<dbus::Object>(bus, "/org/orbital/ApplicationsFolder", "org.orbital.ApplicationsFolder");
 
     m_object->addMethod(
             "prepare", "", "s",

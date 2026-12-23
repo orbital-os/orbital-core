@@ -6,13 +6,13 @@
   <vendor>Orbital</vendor>
   <vendor_url>https://github.com/dot-linux/dot-core</vendor_url>
 
-  <action id="org.dot.applications-folder.change">
-    <description>Change the Applications folder</description>
-    <message>Authentication is required to change the Applications folder</message>
+  <action id="org.orbital.locales.generate">
+    <description>Prepare the system for a language</description>
+    <message>Authentication is required to prepare the system for a language</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>
-      <allow_active>auth_admin_keep</allow_active>
+      <allow_active>yes</allow_active>
     </defaults>
   </action>
 </policyconfig>

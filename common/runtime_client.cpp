@@ -13,7 +13,7 @@
 
 namespace orbital::core::runtime {
 
-static constexpr char kService[] = "org.dot.AppRuntime";
+static constexpr char kService[] = "org.orbital.AppRuntime";
 static constexpr char kPath[] = "/AppRuntime";
 
 static base::dbus::Proxy appRuntime()

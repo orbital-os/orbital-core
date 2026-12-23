@@ -21,7 +21,7 @@
 // System updates through dot-update, installed while the session runs:
 // checked once a day and announced when there are some, installed from
 // Settings, which reads and drives them through
-// org.dot.Services.SoftwareUpdate. After an install it suggests a
+// org.orbital.Services.SoftwareUpdate. After an install it suggests a
 // restart until the next boot.
 class SoftwareUpdate
 {

@@ -26,7 +26,7 @@ public:
     BrightnessManager(const BrightnessManager &) = delete;
     BrightnessManager &operator=(const BrightnessManager &) = delete;
 
-    // org.dot.Services.Brightness at /org/dot/Services/Brightness.
+    // org.orbital.Services.Brightness at /org/orbital/Services/Brightness.
     bool publish();
 
     // Legacy single-display API; acts on the internal panel, else the first adjustable display.

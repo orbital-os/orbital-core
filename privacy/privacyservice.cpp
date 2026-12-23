@@ -18,7 +18,7 @@ namespace dbus = orbital::base::dbus;
 
 static const orbital::base::LogCategory kLog("dot.privacy");
 
-static constexpr char kAction[] = "org.dot.privacy.switch-devices";
+static constexpr char kAction[] = "org.orbital.privacy.switch-devices";
 static const char *const kCamera = "camera";
 static const char *const kMicrophone = "microphone";
 
@@ -51,7 +51,7 @@ PrivacyService::PrivacyService(const std::string &stateDirectory, std::chrono::m
 bool PrivacyService::exportTo(dbus::Connection *bus)
 {
     m_bus = bus;
-    m_object = std::make_unique<dbus::Object>(bus, "/org/dot/Privacy", "org.dot.Privacy");
+    m_object = std::make_unique<dbus::Object>(bus, "/org/orbital/Privacy", "org.orbital.Privacy");
     m_object->addProperty("cameraEnabled", [this] { return cameraEnabled(); });
     m_object->addProperty("microphoneEnabled", [this] { return microphoneEnabled(); });
     m_object->addMethod(

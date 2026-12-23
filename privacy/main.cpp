@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
     PrivacyService service(kStateDirectory);
 
     orbital::base::dbus::Connection *bus = orbital::base::dbus::Connection::system(&loop);
-    if (!bus || !service.exportTo(bus) || !bus->requestName("org.dot.Privacy")) {
+    if (!bus || !service.exportTo(bus) || !bus->requestName("org.orbital.Privacy")) {
         CF_WARNING(log) << "dot-privacy: cannot register on the system bus";
         return 1;
     }

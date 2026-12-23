@@ -30,7 +30,7 @@ public:
     Language(const Language &) = delete;
     Language &operator=(const Language &) = delete;
 
-    // org.dot.Services.Language at /org/dot/Services/Language.
+    // org.orbital.Services.Language at /org/orbital/Services/Language.
     bool publish();
 
     std::string languageCode() const;

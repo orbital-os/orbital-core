@@ -23,7 +23,7 @@ namespace strings = orbital::base::strings;
 
 static const orbital::base::LogCategory kLog("dot.locales");
 
-static constexpr char kAction[] = "org.dot.locales.generate";
+static constexpr char kAction[] = "org.orbital.locales.generate";
 
 // polkit's Subject: a kind and its details.
 using PolkitSubject = std::tuple<std::string, dbus::VariantMap>;
@@ -85,7 +85,7 @@ LocalesService::~LocalesService() = default;
 bool LocalesService::exportTo(dbus::Connection *bus)
 {
     m_bus = bus;
-    m_object = std::make_unique<dbus::Object>(bus, "/org/dot/Locales", "org.dot.Locales");
+    m_object = std::make_unique<dbus::Object>(bus, "/org/orbital/Locales", "org.orbital.Locales");
     m_object->addMethod(
             "generate", "as", "", [this](dbus::MethodCall &call) { generate(call); }, {{"names"}, {}});
     return m_object->publish();
@@ -264,7 +264,7 @@ void LocalesService::finishJob(bool succeeded)
     if (succeeded)
         job.call.reply();
     else
-        job.call.replyError("org.dot.Locales.Error.Failed", "The locales could not be generated");
+        job.call.replyError("org.orbital.Locales.Error.Failed", "The locales could not be generated");
     m_idleTimer.start();
     runNext();
 }

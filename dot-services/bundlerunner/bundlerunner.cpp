@@ -14,8 +14,8 @@
 
 using namespace orbital::base;
 
-static constexpr const char *kPath = "/org/dot/Services/BundleRunner";
-static constexpr const char *kInterface = "org.dot.Services.BundleRunner";
+static constexpr const char *kPath = "/org/orbital/Services/BundleRunner";
+static constexpr const char *kInterface = "org.orbital.Services.BundleRunner";
 static constexpr const char *kPackage = "dot-reef";
 
 BundleRunner::BundleRunner(dbus::Connection *session)

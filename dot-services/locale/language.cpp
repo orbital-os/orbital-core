@@ -49,8 +49,8 @@ bool Language::publish()
 {
     if (!m_session)
         return false;
-    m_object = std::make_unique<dbus::Object>(m_session, "/org/dot/Services/Language",
-                                              "org.dot.Services.Language");
+    m_object = std::make_unique<dbus::Object>(m_session, "/org/orbital/Services/Language",
+                                              "org.orbital.Services.Language");
     m_object->addMethod("setLanguage", [this](const std::string &value) { setLanguage(value); },
                         {{"value"}, {}});
     m_object->addMethod("setPreferredLanguages",

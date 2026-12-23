@@ -8,7 +8,7 @@
 
 #include "common/environment.h"
 
-// The session's application runtime, org.dot.AppRuntime, as the other
+// The session's application runtime, org.orbital.AppRuntime, as the other
 // core processes use it. Calls block for at most five seconds.
 namespace orbital::core::runtime {
 

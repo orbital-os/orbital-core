@@ -63,12 +63,12 @@ public:
         m_notifications->addSignal("ActionInvoked", "us");
         EXPECT_TRUE(m_notifications->publish());
 
-        m_session = std::make_unique<dbus::Object>(m_bus.get(), "/Session", "org.dot.Session");
+        m_session = std::make_unique<dbus::Object>(m_bus.get(), "/Session", "org.orbital.Session");
         m_session->addMethod("reboot", [this] { reboots++; });
         EXPECT_TRUE(m_session->publish());
 
         EXPECT_TRUE(m_bus->requestName("org.freedesktop.Notifications"));
-        EXPECT_TRUE(m_bus->requestName("org.dot.Session"));
+        EXPECT_TRUE(m_bus->requestName("org.orbital.Session"));
     }
 
     void click(uint32_t id) { m_notifications->emitSignal("ActionInvoked", id, std::string("default")); }
@@ -131,7 +131,7 @@ protected:
         service->bootId = [this] { return boot; };
         ASSERT_TRUE(service->publish());
         m_proxy = dbus::Proxy(dbus::Connection::session(), dbus::Connection::session()->uniqueName(),
-                              "/org/dot/Services/SoftwareUpdate", "org.dot.Services.SoftwareUpdate");
+                              "/org/orbital/Services/SoftwareUpdate", "org.orbital.Services.SoftwareUpdate");
         m_changed = m_proxy.onPropertiesChanged([this](const dbus::VariantMap &changed,
                                                        const std::vector<std::string> &) {
             for (const auto &[name, value] : changed)
